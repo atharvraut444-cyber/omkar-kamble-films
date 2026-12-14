@@ -1,0 +1,151 @@
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { AxeBuilder } from "@axe-core/playwright";
+import assert from "node:assert/strict";
+import { pages, packages, instagram, email } from "../src/content.ts";
+const server = await preview({ preview: { host: "127.0.0.1", port: 4189 } });
+const base = server.resolvedUrls.local[0].slice(0, -1);
+const browser = await chromium.launch({
+  channel: process.env.CHANNEL || "chrome",
+});
+const errors = [];
+try {
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    hasTouch: true,
+  });
+  const p = await context.newPage();
+  p.setDefaultTimeout(4500);
+  function monitor(page) {
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text().slice(0, 230));
+    });
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+  }
+  monitor(p);
+  for (const [path] of pages) {
+    await p.goto(base + path);
+    await p.waitForSelector('main[data-path="' + path + '"]');
+    await p.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images].map((i) => {
+          i.loading = "eager";
+          return i.decode();
+        }),
+      );
+    });
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await p.setViewportSize({ width, height: width < 500 ? 812 : 900 });
+      if (
+        await p.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        )
+      )
+        errors.push("Overflow " + path + " " + width);
+      if (process.env.SHOTS && [375, 1440].includes(width))
+        await p.screenshot({
+          path:
+            process.env.SHOTS +
+            "/" +
+            width +
+            (path.slice(1) || "home") +
+            ".jpg",
+          fullPage: true,
+          quality: 72,
+        });
+    }
+    if (process.env.AXE) {
+      const a = await new AxeBuilder({ page: p })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      for (const v of a.violations)
+        errors.push([path, v.id, v.nodes[0].target, v.nodes[0].failureSummary]);
+    }
+    console.log(path, await p.title());
+  }
+  await p.goto(base + "/");
+  await p.setViewportSize({ width: 375, height: 812 });
+  await p.locator(".menu").tap();
+  await p.keyboard.press("Escape");
+  assert(await p.locator(".menu:focus").count());
+  await p.locator(".controls button").last().tap();
+  assert.match(await p.locator(".controls small").innerText(), /02/);
+  await p.locator(".menu").tap();
+  await p.locator('dialog a[href="/weddings"]').tap();
+  await p.locator(".frame").first().tap();
+  await p.waitForSelector(".pswp");
+  await p.keyboard.press("ArrowRight");
+  await p.waitForFunction(() =>
+    document.querySelector(".pswp__counter")?.textContent.startsWith("2"),
+  );
+  await p.keyboard.press("Escape");
+  await p.waitForSelector(".pswp", { state: "detached" });
+  assert(await p.locator(".frame:focus").count());
+  await p.goto(base + "/films");
+  for (const button of await p.locator(".pair button").all()) {
+    await button.click();
+    await p.waitForFunction(
+      () => document.querySelector("video")?.currentTime > 0,
+    );
+    await p.keyboard.press("Escape");
+    await p.waitForSelector("video", { state: "detached" });
+  }
+  await p.goto(base + "/about");
+  await p.locator(".backstage .poster").click();
+  await p.waitForFunction(
+    () => document.querySelector("video")?.currentTime > 0,
+  );
+  await p.locator("dialog[open] .close").click();
+  await p.goto(base + "/packages");
+  for (const [i, [name]] of packages.entries()) {
+    await p.locator(".card a").nth(i).click();
+    assert.equal(await p.locator("[name=Collection]").inputValue(), name);
+    if (i < 4) await p.goBack();
+  }
+  assert.equal(
+    await p.locator("form").evaluate((f) => f.checkValidity()),
+    false,
+  );
+  await p.fill("[name=Name]", "A & B");
+  await p.fill("[name=Location]", "पुणे");
+  await p.fill("textarea", "Are you available? +1");
+  await p.evaluate(() => (window.open = (url) => (window.draft = url)));
+  await p.locator("form button").click();
+  const link = new URL(await p.evaluate(() => window.draft));
+  assert.equal(link.pathname, "/917038235967");
+  for (const t of ["A & B", "पुणे", "Are you available? +1", packages[4][0]])
+    assert(link.searchParams.get("text").includes(t));
+  for (const href of ["mailto:" + email, instagram])
+    assert(await p.locator('a[href="' + href + '"]').count());
+  await p.goto(base + "/missing-route");
+  await p.getByText("Page not found").waitFor();
+  const desktop = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  });
+  monitor(desktop);
+  await desktop.goto(base + "/");
+  await desktop.waitForTimeout(1300);
+  for (const route of [
+    "/weddings",
+    "/about",
+    "/services",
+    "/films",
+    "/packages",
+    "/pre-weddings",
+  ]) {
+    await desktop.locator('nav a[href="' + route + '"]').click();
+    await desktop.waitForSelector('main[data-path="' + route + '"]');
+    await desktop.mouse.wheel(0, 700);
+    await desktop.waitForTimeout(150);
+    await desktop.evaluate(() => window.scrollTo(0, 0));
+  }
+  console.log("Interactions finished");
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  await server.close();
+}

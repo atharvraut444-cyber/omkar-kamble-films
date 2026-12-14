@@ -1,0 +1,186 @@
+{
+  "w0": {
+    "path": "/media/w0",
+    "alt": "Wedding portrait among tall palms",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w1": {
+    "path": "/media/w1",
+    "alt": "Smiling couple in blue and ivory touching foreheads",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 46
+  },
+  "w12": {
+    "path": "/media/w12",
+    "alt": "A quiet embrace in the garden",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w14": {
+    "path": "/media/w14",
+    "alt": "Couple in a shaft of afternoon light",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 65
+  },
+  "w17": {
+    "path": "/media/w17",
+    "alt": "Newlyweds beneath the flower canopy",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w18": {
+    "path": "/media/w18",
+    "alt": "Wedding ritual beside the sacred fire",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w19": {
+    "path": "/media/w19",
+    "alt": "Bride and groom laughing under hanging flowers",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 45
+  },
+  "w20": {
+    "path": "/media/w20",
+    "alt": "Newlyweds leaning together under strands of flowers",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 49
+  },
+  "w22": {
+    "path": "/media/w22",
+    "alt": "The bride entering with family",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w25": {
+    "path": "/media/w25",
+    "alt": "Bride and groom sharing a moment during the rituals",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w39": {
+    "path": "/media/w39",
+    "alt": "Newlyweds seated under a floral arch",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w42": {
+    "path": "/media/w42",
+    "alt": "Bride smiling in a pink sari",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p0": {
+    "path": "/media/p0",
+    "alt": "Couple framed by the steps above still water",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2393,
+    "focus": 45
+  },
+  "p7": {
+    "path": "/media/p7",
+    "alt": "Walking in front of the red temple",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2393,
+    "focus": 70
+  },
+  "p10": {
+    "path": "/media/p10",
+    "alt": "Sunlight filtering through palms",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2393,
+    "focus": 50
+  },
+  "p11": {
+    "path": "/media/p11",
+    "alt": "A red dress spread across temple steps",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2393,
+    "focus": 50
+  },
+  "p14": {
+    "path": "/media/p14",
+    "alt": "Portrait at the temple in monochrome",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2393,
+    "focus": 50
+  },
+  "p19": {
+    "path": "/media/p19",
+    "alt": "A portrait beneath a stone colonnade",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p50": {
+    "path": "/media/p50",
+    "alt": "An embrace in black and white",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p57": {
+    "path": "/media/p57",
+    "alt": "A quiet moment together on the beach",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 70
+  },
+  "p66": {
+    "path": "/media/p66",
+    "alt": "Hands joined in golden light",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p74": {
+    "path": "/media/p74",
+    "alt": "Black and white portrait by the sea",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "founder": {
+    "path": "/media/founder",
+    "alt": "Omkar Kamble, founder of Omkar Films",
+    "category": "Studio",
+    "width": 1920,
+    "height": 2879,
+    "focus": 55
+  }
+}
