@@ -109,43 +109,20 @@ header {
   border: none;
 }
 .mark {
-  flex-direction: column;
+  gap: 18px;
   width: max-content;
-  justify-content: center;
-  text-transform: uppercase;
-  gap: 5px;
 }
-.mark span:not(.sr-only) {
-  font-size: clamp(26px, 2.55vw, 49px);
-  letter-spacing: 0.055em;
-  line-height: 0.92;
+.mark span {
+  font-size: clamp(44px, 3.8vw, 72px);
+  letter-spacing: -0.115em;
+  margin-left: -0.05em;
 }
 .mark b {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85em;
-  font-size: clamp(9px, 0.69vw, 13px);
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.38em;
-  line-height: 1.2;
-}
-.mark b::before,
-.mark b::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
-@media (max-width: 380px) {
-  .mark span:not(.sr-only) {
-    font-size: 22px;
-  }
-  .mark b {
-    font-size: 8px;
-  }
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  line-height: 1.55;
 }
 nav {
   display: flex;
@@ -722,6 +699,9 @@ main > .line {
   }
 }
 @media (max-width: 1120px) {
+  .mark b {
+    display: none;
+  }
   nav {
     gap: 16px;
   }
@@ -749,6 +729,9 @@ main > .line {
   header .pill {
     margin-left: auto;
   }
+  .mark b {
+    display: block;
+  }
   .scroll {
     display: none;
   }
@@ -772,7 +755,12 @@ main > .line {
   header {
     height: 85px;
   }
-
+  .mark span {
+    font-size: 40px;
+  }
+  .mark b {
+    display: none;
+  }
   .pill {
     padding: 0 17px;
     gap: 9px;

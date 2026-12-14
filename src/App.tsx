@@ -23,8 +23,12 @@ import {
 function Mark() {
   return (
     <Link to="/" className="mark">
-      <span>Omkar</span>
-      <b>Films</b>
+      <span>OKF</span>
+      <b>
+        Omkar
+        <br />
+        Films
+      </b>
       <span className="sr-only"> Home</span>
     </Link>
   );
