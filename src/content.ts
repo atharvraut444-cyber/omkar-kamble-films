@@ -3,7 +3,7 @@ export const pages = [
     "/",
     "Home",
     "Wedding Photography & Cinematography in Pune",
-    "Explore Omkar Kamble Films, a Pune team photographing weddings and making cinematic films across Maharashtra.",
+    "Explore Omkar Films, a Pune team photographing weddings and making cinematic films across Maharashtra.",
   ],
   [
     "/weddings",
@@ -21,7 +21,7 @@ export const pages = [
     "/films",
     "Films",
     "Cinematic Films",
-    "Watch wedding and pre-wedding short films by Omkar Kamble Films.",
+    "Watch wedding and pre-wedding short films by Omkar Films.",
   ],
   [
     "/about",
@@ -52,7 +52,7 @@ export const missing = [
   "/404",
   "404",
   "Page not found",
-  "Return to Omkar Kamble Films.",
+  "Return to Omkar Films.",
 ];
 export const services = [
   [

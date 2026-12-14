@@ -1,4 +1,4 @@
-# Omkar Kamble Films
+# Omkar Films
 
 Frontend-only React and TypeScript site with Vite, Tailwind, React Router, GSAP ScrollTrigger, Lenis and PhotoSwipe. Eight pages and a custom error page are rendered as static HTML at build time. All media and fonts are local. No credentials or server are needed.
 

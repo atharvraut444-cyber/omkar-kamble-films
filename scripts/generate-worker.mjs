@@ -3,13 +3,18 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 // Bundle only public static pages. No visitor URL parameters or form values
 // enter the cache. A matching shell is available without extra page requests.
+const backup = process.env.CF_PAGES_URL?.includes("omkarkamblefilms.pages.dev")
+  ? "https://omkarfilms.pages.dev"
+  : "https://omkarkamblefilms.pages.dev";
 const routes = {};
 for (const file of readdirSync("dist")) {
   if (!file.endsWith(".html") || file === "404.html") continue;
   const path = file === "index.html" ? "/" : "/" + file.slice(0, -5);
   const html = readFileSync("dist/" + file, "utf8");
   const notice =
-    '<aside role="status" class="saved-page">Showing a saved copy. Some media and prices may be out of date. <a href="https://omkar-kamble-films.dualcricket1024.chatgpt.site' +
+    '<aside role="status" class="saved-page">Showing a saved copy. Some media and prices may be out of date. <a href="' +
+    backup +
+    "" +
     path +
     '">Try the backup site</a></aside>';
   routes[path] = html.replace('<div id="root">', notice + '<div id="root">');

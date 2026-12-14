@@ -23,12 +23,8 @@ import {
 function Mark() {
   return (
     <Link to="/" className="mark">
-      <span>OKF</span>
-      <b>
-        Omkar Kamble
-        <br />
-        Films
-      </b>
+      <span>Omkar</span>
+      <b>Films</b>
       <span className="sr-only"> Home</span>
     </Link>
   );
@@ -459,9 +455,8 @@ function Home() {
           <i>we create memories.</i>
         </h2>
         <p>
-          We’re Omkar Kamble Films, a team of photographers and filmmakers drawn
-          to the quiet looks, happy tears and unexpected laughter of a wedding
-          day.
+          We’re Omkar Films, a team of photographers and filmmakers drawn to the
+          quiet looks, happy tears and unexpected laughter of a wedding day.
         </p>
       </section>
       <Feature />
@@ -515,7 +510,7 @@ export default function App() {
   const main = useRef<HTMLElement>(null);
   const initial = useRef(true);
   useEffect(() => {
-    document.title = page[2] + " | Omkar Kamble Films";
+    document.title = page[2] + " | Omkar Films";
     document
       .querySelector("meta[name=description]")
       ?.setAttribute("content", page[3]);
@@ -575,7 +570,7 @@ export default function App() {
       <main ref={main} tabIndex={-1} id="main" data-path={page[0]}>
         {index !== 0 && (
           <div className="heading">
-            <p className="kicker">{index < 0 ? "404" : "Omkar Kamble Films"}</p>
+            <p className="kicker">{index < 0 ? "404" : "Omkar Films"}</p>
             <h1>{page[2]}</h1>
           </div>
         )}

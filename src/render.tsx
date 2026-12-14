@@ -6,12 +6,19 @@ import App from "./App";
 // Use the stable Pages project hostname in place of a per-commit deployment alias.
 const { CF_PAGES_BRANCH, CF_PAGES_URL, SITE_URL } = process.env;
 const pagesHost = CF_PAGES_URL
-  ? new URL(CF_PAGES_URL).hostname.match(/(?:^|[.])([a-z0-9-]+[.]pages[.]dev)$/i)?.[1]
+  ? new URL(CF_PAGES_URL).hostname.match(
+      /(?:^|[.])([a-z0-9-]+[.]pages[.]dev)$/i,
+    )?.[1]
   : undefined;
+// Keep previously shared links working with one canonical website.
+const primary =
+  pagesHost === "omkarkamblefilms.pages.dev"
+    ? "omkarfilms.pages.dev"
+    : pagesHost;
 const base =
   CF_PAGES_BRANCH && CF_PAGES_BRANCH !== "main"
     ? ""
-    : SITE_URL?.replace(/\/$/, "") || (pagesHost ? "https://" + pagesHost : "");
+    : SITE_URL?.replace(/\/$/, "") || (primary ? "https://" + primary : "");
 if (base && (!base.startsWith("https://") || new URL(base).origin !== base))
   throw Error("Use an HTTPS origin for SITE_URL");
 const html = readFileSync("dist/index.html", "utf8");
@@ -26,11 +33,11 @@ for (const page of [...pages, missing]) {
   const seo =
     "<title>" +
     title +
-    ' | Omkar Kamble Films</title><meta name="description" content="' +
+    ' | Omkar Films</title><meta name="description" content="' +
     description +
     '"><meta property="og:type" content="website"><meta property="og:title" content="' +
     title +
-    ' | Omkar Kamble Films"><meta property="og:description" content="' +
+    ' | Omkar Films"><meta property="og:description" content="' +
     description +
     '">' +
     (url
@@ -46,7 +53,7 @@ for (const page of [...pages, missing]) {
     JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "Omkar Kamble Films",
+      name: "Omkar Films",
       foundingDate: "2019",
       email,
       telephone: "+917038235967",
