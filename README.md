@@ -37,3 +37,9 @@ Use the preview URL in a browser. Opening dist/index.html via file protocol will
 Connect this private repository to Pages with main as the production branch. Use npm run build and dist as the output directory. Node 24 is set in .node-version. The portfolio is static. No Functions or paid bindings are required.
 
 Push edits to a feature branch for a noindex preview. Merge into main for production. Production metadata uses the stable pages.dev hostname derived from CF_PAGES_URL. When connecting a custom domain, set SITE_URL to the verified HTTPS origin in production and rebuild. Verify the sitemap, robots.txt, page URLs, video playback and contact form after a change.
+
+## Outage recovery
+
+The production build generates /sw.js from the eight public pages. After the first successful install the browser can use a saved page on network failure, a 5xx response or a wait longer than 4.5 seconds for response headers. Reload to request live content. The notice links to the previous hosted copy. Keep that link current in scripts/generate-worker.mjs.
+
+Storage can be cleared or blocked. Visitors opening the site for the first time still need a successful connection. Only the main image, scripts, styles, icon and primary fonts are saved alongside page content. Other media require network access. Test with npm run build followed by npm run test:recovery and npm run smoke.

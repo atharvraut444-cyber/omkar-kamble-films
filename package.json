@@ -29,9 +29,10 @@
     "test": "node --test tests/unit.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/render.tsx --outDir .ssr && node .ssr/render.js",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/render.tsx --outDir .ssr && node .ssr/render.js && node scripts/generate-worker.mjs",
     "preview": "vite preview",
-    "smoke": "node tests/browser.mjs"
+    "smoke": "node tests/browser.mjs",
+    "test:recovery": "node tests/recovery.mjs"
   },
   "overrides": {
     "rollup": "npm:@rollup/wasm-node@4"

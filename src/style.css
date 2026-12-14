@@ -977,3 +977,19 @@ main > .line {
     width: auto;
   }
 }
+
+.saved-page {
+  background: #24140c;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 18px;
+  text-align: center;
+}
+.saved-page a {
+  text-decoration: underline;
+  min-height: auto;
+}
+body:has(.saved-page) .home {
+  position: relative;
+}

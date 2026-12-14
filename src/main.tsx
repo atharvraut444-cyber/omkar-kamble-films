@@ -13,8 +13,22 @@ const app = (
 );
 if (
   root.children.length &&
+  !new URLSearchParams(location.search).has("collection") &&
   root.querySelector("main")?.dataset.path ===
     (location.pathname.replace(/\/$/, "") || "/")
 )
   hydrateRoot(root, app);
 else createRoot(root).render(app);
+
+// Register only in the built site. A failed registration must not interrupt the page.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const register = () => {
+    navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .catch(() => {
+        /* Private browsing or storage restrictions. */
+      });
+  };
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
+}
