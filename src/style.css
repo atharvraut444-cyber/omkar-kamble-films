@@ -1021,13 +1021,17 @@ footer h2 a i {
   }
 }
 
-.one-side {
+.wedding-packages {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: clamp(20px, 2vw, 40px);
+}
+.wedding-package {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: clamp(20px, 3vw, 54px);
-  margin-bottom: 2vw;
 }
-.one-side ul {
+.wedding-package ul {
   margin: 0 0 18px;
 }
 .one-side-note {
@@ -1037,9 +1041,8 @@ footer h2 a i {
   max-width: 38ch;
 }
 @media (max-width: 700px) {
-  .one-side {
+  .wedding-package {
     grid-template-columns: 1fr;
-    margin-bottom: 34px;
   }
 }
 

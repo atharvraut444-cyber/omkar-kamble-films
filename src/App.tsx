@@ -282,22 +282,30 @@ function Services() {
     </section>
   );
 }
-function OneSidePackage() {
-  const [name, price, unit] = oneSide.summary;
+function WeddingPackage({
+  details,
+  isOneSide = false,
+}: {
+  details: string[];
+  isOneSide?: boolean;
+}) {
+  const [name, price, unit, ...items] = details;
   return (
-    <article className="card one-side">
+    <article className="card wedding-package">
       <div>
         <h3>{name}</h3>
         <p>{price}</p>
         <small>{unit}</small>
-        <div className="one-side-note">
-          For either the bride’s side or the groom’s side. Travel and extra days
-          are agreed separately.
-        </div>
+        {isOneSide && (
+          <div className="one-side-note">
+            For either the bride’s side or the groom’s side. Travel and extra
+            days are agreed separately.
+          </div>
+        )}
       </div>
       <div>
         <ul>
-          {oneSide.highlights.map((item) => (
+          {(isOneSide ? oneSide.highlights : items).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
@@ -324,11 +332,20 @@ function Packages() {
           <h2>
             {kind} <i>packages</i>
           </h2>
-          {i === 0 && <OneSidePackage />}
-          <div className={i ? "three" : "pair"}>
-            {packages
-              .slice(i ? 2 : 1, i ? undefined : 2)
-              .map(([name, price, unit, ...items]) => (
+          {i === 0 && (
+            <div className="wedding-packages">
+              {packages.slice(0, 2).map((details, index) => (
+                <WeddingPackage
+                  key={details[0]}
+                  details={details}
+                  isOneSide={index === 0}
+                />
+              ))}
+            </div>
+          )}
+          {i === 1 && (
+            <div className="three">
+              {packages.slice(2).map(([name, price, unit, ...items]) => (
                 <article key={name} className="card">
                   <h3>{name}</h3>
                   <p>{price}</p>
@@ -346,7 +363,8 @@ function Packages() {
                   </Link>
                 </article>
               ))}
-          </div>
+            </div>
+          )}
         </div>
       ))}
       <p>

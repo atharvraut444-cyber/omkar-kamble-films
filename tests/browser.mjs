@@ -136,13 +136,38 @@ try {
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
   assert.equal(await p.locator(".prices .card").count(), 5);
-  assert.equal(await p.locator(".one-side li").count(), 4);
+  assert.equal(await p.locator(".wedding-package").count(), 2);
+  assert.equal(
+    await p.locator(".wedding-package").first().locator("li").count(),
+    4,
+  );
+  const weddingSizes = await p
+    .locator(".wedding-package")
+    .evaluateAll((cards) =>
+      cards.map((card) => ({
+        width: card.getBoundingClientRect().width,
+        height: card.getBoundingClientRect().height,
+      })),
+    );
+  assert.deepEqual(weddingSizes[0], weddingSizes[1]);
+  const originalViewport = p.viewportSize();
+  for (const width of [390, 768, 1440]) {
+    await p.setViewportSize({ width, height: 900 });
+    const sizes = await p.locator(".wedding-package").evaluateAll((cards) =>
+      cards.map((card) => ({
+        width: card.getBoundingClientRect().width,
+        height: card.getBoundingClientRect().height,
+      })),
+    );
+    assert.deepEqual(sizes[0], sizes[1], `Wedding card sizes at ${width}px`);
+  }
+  if (originalViewport) await p.setViewportSize(originalViewport);
   assert.match(
-    await p.locator(".one-side").textContent(),
+    await p.locator(".wedding-package").first().textContent(),
     /200 edited photographs and a 30-page premium album/,
   );
   assert.doesNotMatch(
-    await p.locator(".one-side").textContent(),
+    await p.locator(".wedding-package").first().textContent(),
     /Payment schedule|Google Drive/,
   );
   await p.locator(".package-jump").click();
