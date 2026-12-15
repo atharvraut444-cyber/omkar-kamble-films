@@ -1,9 +1,16 @@
 import { useRef, useEffect, useState } from "react";
 import photos from "./photos.json";
+import films from "./films.json";
 import { Link } from "react-router-dom";
 import "photoswipe/style.css";
 export type Photo = keyof typeof photos;
-export const weddings: Photo[] = [
+function photoOrder(category: string, featured: Photo[]): Photo[] {
+  const all = (Object.keys(photos) as Photo[]).filter(
+    (id) => photos[id].category === category,
+  );
+  return [...new Set([...featured, ...all])];
+}
+export const weddings = photoOrder("Wedding", [
   "w1",
   "w17",
   "w25",
@@ -16,8 +23,8 @@ export const weddings: Photo[] = [
   "w12",
   "w0",
   "w19",
-];
-export const pre: Photo[] = [
+]);
+export const pre = photoOrder("Pre-wedding", [
   "p0",
   "p57",
   "p66",
@@ -28,7 +35,7 @@ export const pre: Photo[] = [
   "p11",
   "p14",
   "p74",
-];
+]);
 export function Picture({
   id,
   priority = false,
@@ -46,7 +53,11 @@ export function Picture({
       height={p.height}
       alt={p.alt}
       srcSet={[480, 800, 1200, 1920]
-        .map((w) => p.path + "-" + w + ".webp " + w + "w")
+        .filter((width, i, widths) => i === 0 || widths[i - 1] < p.width)
+        .map(
+          (width) =>
+            p.path + "-" + width + ".webp " + Math.min(width, p.width) + "w",
+        )
         .join(",")}
       sizes={sizes}
       loading={priority ? "eager" : "lazy"}
@@ -62,6 +73,7 @@ export function Gallery({
   items: Photo[];
   short?: boolean;
 }) {
+  const [visible, show] = useState(24);
   const box = useRef<import("photoswipe").default | null>(null);
   useEffect(() => () => box.current?.destroy(), []);
   async function open(index: number, el: HTMLButtonElement) {
@@ -87,52 +99,48 @@ export function Gallery({
     viewer.init();
   }
   return (
-    <div className={short ? "triptych" : "gallery"}>
-      {items.map((id, i) => (
-        <button
-          className="frame"
-          key={id}
-          onClick={(e) => open(i, e.currentTarget)}
-        >
-          <Picture id={id} priority={!short && i === 0} />
-          <span aria-hidden>＋</span>
-        </button>
-      ))}
-    </div>
+    <>
+      <div className={short ? "triptych" : "gallery"}>
+        {items.slice(0, short ? items.length : visible).map((id, i) => (
+          <button
+            className="frame"
+            id={short ? undefined : "photo-" + id}
+            key={id}
+            onClick={(e) => open(i, e.currentTarget)}
+          >
+            <Picture
+              id={id}
+              priority={!short && i === 0}
+              sizes="(max-width:700px) 100vw, (max-width:940px) 50vw, 33vw"
+            />
+            <span aria-hidden>＋</span>
+          </button>
+        ))}
+      </div>
+      {!short && items.length > 24 && (
+        <div className="gallery-more">
+          <p role="status">
+            Showing {Math.min(visible, items.length)} of {items.length} photos
+          </p>
+          {visible < items.length && (
+            <button
+              type="button"
+              className="pill"
+              onClick={() => {
+                show(visible + 24);
+                requestAnimationFrame(() =>
+                  document.getElementById("photo-" + items[visible])?.focus(),
+                );
+              }}
+            >
+              Show more photos
+            </button>
+          )}
+        </div>
+      )}
+    </>
   );
 }
-export const films = [
-  [
-    "2_3",
-    "Marigold & ivory",
-    "01:06",
-    "A bride in gold, exchanged garlands and a wedding beneath flowers.",
-  ],
-  [
-    "2_0",
-    "A shower of petals",
-    "01:31",
-    "A couple in red and white celebrate together as petals fall.",
-  ],
-  [
-    "3_0",
-    "At the water’s edge",
-    "00:21",
-    "A walk along the shore and a run through a palm grove.",
-  ],
-  [
-    "3_4",
-    "Under the palms",
-    "00:47",
-    "A picnic for two in the shade of coconut palms.",
-  ],
-  [
-    "studio",
-    "Behind the scenes",
-    "00:25",
-    "Our team photographing couples at the beach and filming a portrait session in the city.",
-  ],
-];
 export function Play() {
   return (
     <span className="circle">
@@ -144,22 +152,55 @@ export function Play() {
 }
 export function Player({ index, close }: { index: number; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [id, title, , desc] = films[index];
+  const { id, title, video } = films[index];
+  const [playbackError, setPlaybackError] = useState(false);
   useEffect(() => {
     const d = ref.current!;
     const trigger = document.activeElement;
     d.showModal();
     document.body.classList.add("locked");
     const v = d.querySelector("video")!;
-    v.play().catch(() => {});
+    let attached: import("hls.js").default | undefined;
+    let closed = false;
+    const play = () => v.play().catch(() => {});
+    if (
+      video.endsWith(".m3u8") &&
+      !v.canPlayType("application/vnd.apple.mpegurl")
+    ) {
+      import("hls.js")
+        .then(({ default: Hls }) => {
+          if (closed) return;
+          if (!Hls.isSupported()) {
+            setPlaybackError(true);
+            return;
+          }
+          attached = new Hls();
+          attached.on(Hls.Events.ERROR, (_, error) => {
+            if (error.fatal) setPlaybackError(true);
+          });
+          attached.on(Hls.Events.MANIFEST_PARSED, play);
+          attached.loadSource(video);
+          attached.attachMedia(v);
+        })
+        .catch(() => {
+          if (!closed) setPlaybackError(true);
+        });
+    } else {
+      v.src = video;
+      play();
+    }
     return () => {
+      closed = true;
+      attached?.destroy();
       v.pause();
+      v.removeAttribute("src");
+      v.load();
       d.close();
       if (trigger instanceof HTMLElement)
         trigger.focus({ preventScroll: true });
       document.body.classList.remove("locked");
     };
-  }, []);
+  }, [video]);
   return (
     <dialog
       data-lenis-prevent
@@ -176,12 +217,15 @@ export function Player({ index, close }: { index: number; close: () => void }) {
       <video
         controls
         playsInline
-        src={"/media/" + id + ".mp4"}
         poster={"/media/" + id + ".jpg"}
         aria-label={title}
-        aria-describedby="scene"
+        onError={() => setPlaybackError(true)}
       />
-      <p id="scene">{desc}</p>
+      {playbackError && (
+        <p role="alert">
+          Unable to play this film. Close the player and try again.
+        </p>
+      )}
     </dialog>
   );
 }
@@ -199,33 +243,45 @@ export function Cinema({ short = false }) {
           </Link>
         )}
       </div>
-      {["Wedding films", "Pre-wedding films"]
-        .slice(0, short ? 1 : 2)
-        .map((group, i) => (
+      {(short ? ["Wedding"] : ["Wedding", "Pre-wedding", "Studio"]).map(
+        (group) => (
           <div key={group}>
-            {!short && <h3>{group}</h3>}
+            {!short && (
+              <h3>
+                {group === "Studio" ? "Behind the scenes" : group + " films"}
+              </h3>
+            )}
             <div className="pair">
-              {films.slice(i * 2, i * 2 + 2).map(([id, title, time], j) => (
-                <button key={id} onClick={() => set(i * 2 + j)}>
-                  <span className="poster">
-                    <img
-                      src={"/media/" + id + ".jpg"}
-                      width="1280"
-                      height="720"
-                      alt=""
-                      loading="lazy"
-                    />
-                    <Play />
-                  </span>
-                  <span className="row">
-                    {title}
-                    <small>{time}</small>
-                  </span>
-                </button>
-              ))}
+              {films
+                .filter((film) => film.group === group)
+                .slice(0, short ? 2 : undefined)
+                .map(({ id, title, time }) => (
+                  <button
+                    key={id}
+                    onClick={() =>
+                      set(films.findIndex((film) => film.id === id))
+                    }
+                  >
+                    <span className="poster">
+                      <img
+                        src={"/media/" + id + ".jpg"}
+                        width="1280"
+                        height="720"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <Play />
+                    </span>
+                    <span className="row">
+                      {title}
+                      <small>{time}</small>
+                    </span>
+                  </button>
+                ))}
             </div>
           </div>
-        ))}
+        ),
+      )}
       {active >= 0 && <Player index={active} close={() => set(-1)} />}
     </section>
   );
@@ -262,7 +318,12 @@ export function BehindScenes() {
         />
         <Play />
       </button>
-      {open && <Player index={4} close={() => set(false)} />}
+      {open && (
+        <Player
+          index={films.findIndex((film) => film.id === "studio")}
+          close={() => set(false)}
+        />
+      )}
     </section>
   );
 }

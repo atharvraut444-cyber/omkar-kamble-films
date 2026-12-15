@@ -182,5 +182,909 @@
     "width": 1920,
     "height": 2879,
     "focus": 55
+  },
+  "w2": {
+    "path": "/media/w2",
+    "alt": "Wedding portraits along a garden walkway — photo 3",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w6": {
+    "path": "/media/w6",
+    "alt": "Wedding portraits along a garden walkway — photo 7",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w4": {
+    "path": "/media/w4",
+    "alt": "Wedding portraits along a garden walkway — photo 5",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w5": {
+    "path": "/media/w5",
+    "alt": "Wedding portraits along a garden walkway — photo 6",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w11": {
+    "path": "/media/w11",
+    "alt": "Wedding portraits along a garden walkway — photo 12",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w10": {
+    "path": "/media/w10",
+    "alt": "Wedding portraits along a garden walkway — photo 11",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w9": {
+    "path": "/media/w9",
+    "alt": "Wedding portraits along a garden walkway — photo 10",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w8": {
+    "path": "/media/w8",
+    "alt": "Wedding portraits along a garden walkway — photo 9",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w15": {
+    "path": "/media/w15",
+    "alt": "Wedding portraits along a garden walkway — photo 16",
+    "category": "Wedding",
+    "width": 1170,
+    "height": 1559,
+    "focus": 50
+  },
+  "w13": {
+    "path": "/media/w13",
+    "alt": "Wedding portraits along a garden walkway — photo 14",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "w16": {
+    "path": "/media/w16",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 17",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w23": {
+    "path": "/media/w23",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 24",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w21": {
+    "path": "/media/w21",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 22",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w27": {
+    "path": "/media/w27",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 28",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w26": {
+    "path": "/media/w26",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 27",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w24": {
+    "path": "/media/w24",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 25",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w31": {
+    "path": "/media/w31",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 32",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w30": {
+    "path": "/media/w30",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 31",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w28": {
+    "path": "/media/w28",
+    "alt": "Wedding ceremony and portraits beneath a floral canopy — photo 29",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2403,
+    "focus": 50
+  },
+  "w33": {
+    "path": "/media/w33",
+    "alt": "Outdoor wedding celebration — photo 34",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w34": {
+    "path": "/media/w34",
+    "alt": "Outdoor wedding celebration — photo 35",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w35": {
+    "path": "/media/w35",
+    "alt": "Outdoor wedding celebration — photo 36",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w32": {
+    "path": "/media/w32",
+    "alt": "Outdoor wedding celebration — photo 33",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w36": {
+    "path": "/media/w36",
+    "alt": "Outdoor wedding celebration — photo 37",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 1280,
+    "focus": 50
+  },
+  "w38": {
+    "path": "/media/w38",
+    "alt": "Outdoor wedding celebration — photo 39",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w37": {
+    "path": "/media/w37",
+    "alt": "Outdoor wedding celebration — photo 38",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w43": {
+    "path": "/media/w43",
+    "alt": "Outdoor wedding celebration — photo 44",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w40": {
+    "path": "/media/w40",
+    "alt": "Outdoor wedding celebration — photo 41",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w41": {
+    "path": "/media/w41",
+    "alt": "Outdoor wedding celebration — photo 42",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w45": {
+    "path": "/media/w45",
+    "alt": "Outdoor wedding celebration — photo 46",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w44": {
+    "path": "/media/w44",
+    "alt": "Outdoor wedding celebration — photo 45",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w47": {
+    "path": "/media/w47",
+    "alt": "Outdoor wedding celebration — photo 48",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "w46": {
+    "path": "/media/w46",
+    "alt": "Outdoor wedding celebration — photo 47",
+    "category": "Wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p2": {
+    "path": "/media/p2",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 3",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "w48": {
+    "path": "/media/w48",
+    "alt": "Outdoor wedding celebration — photo 49",
+    "category": "Wedding",
+    "width": 1179,
+    "height": 2096,
+    "focus": 50
+  },
+  "p1": {
+    "path": "/media/p1",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 2",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p6": {
+    "path": "/media/p6",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 7",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p5": {
+    "path": "/media/p5",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 6",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p4": {
+    "path": "/media/p4",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 5",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p3": {
+    "path": "/media/p3",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 4",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p8": {
+    "path": "/media/p8",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 9",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p13": {
+    "path": "/media/p13",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 14",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p12": {
+    "path": "/media/p12",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 13",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p16": {
+    "path": "/media/p16",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 17",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p15": {
+    "path": "/media/p15",
+    "alt": "Pre-wedding portraits at a red stone temple — photo 16",
+    "category": "Pre-wedding",
+    "width": 1440,
+    "height": 1795,
+    "focus": 50
+  },
+  "p18": {
+    "path": "/media/p18",
+    "alt": "Pre-wedding portraits among stone arches — photo 19",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p17": {
+    "path": "/media/p17",
+    "alt": "Pre-wedding portraits among stone arches — photo 18",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p21": {
+    "path": "/media/p21",
+    "alt": "Pre-wedding portraits among stone arches — photo 22",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p22": {
+    "path": "/media/p22",
+    "alt": "Pre-wedding portraits among stone arches — photo 23",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p20": {
+    "path": "/media/p20",
+    "alt": "Pre-wedding portraits among stone arches — photo 21",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p26": {
+    "path": "/media/p26",
+    "alt": "Pre-wedding portraits among stone arches — photo 27",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 1231,
+    "focus": 50
+  },
+  "p24": {
+    "path": "/media/p24",
+    "alt": "Pre-wedding portraits among stone arches — photo 25",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p23": {
+    "path": "/media/p23",
+    "alt": "Pre-wedding portraits among stone arches — photo 24",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p27": {
+    "path": "/media/p27",
+    "alt": "Pre-wedding portraits among stone arches — photo 28",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p30": {
+    "path": "/media/p30",
+    "alt": "Pre-wedding portraits among stone arches — photo 31",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p29": {
+    "path": "/media/p29",
+    "alt": "Pre-wedding portraits among stone arches — photo 30",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p28": {
+    "path": "/media/p28",
+    "alt": "Pre-wedding portraits among stone arches — photo 29",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p34": {
+    "path": "/media/p34",
+    "alt": "Pre-wedding portraits among stone arches — photo 35",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2715,
+    "focus": 50
+  },
+  "p33": {
+    "path": "/media/p33",
+    "alt": "Pre-wedding portraits among stone arches — photo 34",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 1280,
+    "focus": 50
+  },
+  "p32": {
+    "path": "/media/p32",
+    "alt": "Pre-wedding portraits among stone arches — photo 33",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p31": {
+    "path": "/media/p31",
+    "alt": "Pre-wedding portraits among stone arches — photo 32",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p37": {
+    "path": "/media/p37",
+    "alt": "Pre-wedding portraits among stone arches — photo 38",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p35": {
+    "path": "/media/p35",
+    "alt": "Pre-wedding portraits among stone arches — photo 36",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p36": {
+    "path": "/media/p36",
+    "alt": "Pre-wedding portraits among stone arches — photo 37",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p38": {
+    "path": "/media/p38",
+    "alt": "Pre-wedding portraits among stone arches — photo 39",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p42": {
+    "path": "/media/p42",
+    "alt": "Pre-wedding portraits among stone arches — photo 43",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p41": {
+    "path": "/media/p41",
+    "alt": "Pre-wedding portraits among stone arches — photo 42",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p40": {
+    "path": "/media/p40",
+    "alt": "Pre-wedding portraits among stone arches — photo 41",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 1280,
+    "focus": 50
+  },
+  "p39": {
+    "path": "/media/p39",
+    "alt": "Pre-wedding portraits among stone arches — photo 40",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p46": {
+    "path": "/media/p46",
+    "alt": "Pre-wedding portraits among stone arches — photo 47",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p45": {
+    "path": "/media/p45",
+    "alt": "Pre-wedding portraits among stone arches — photo 46",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p43": {
+    "path": "/media/p43",
+    "alt": "Pre-wedding portraits among stone arches — photo 44",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p44": {
+    "path": "/media/p44",
+    "alt": "Pre-wedding portraits among stone arches — photo 45",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p49": {
+    "path": "/media/p49",
+    "alt": "Pre-wedding portraits among stone arches — photo 50",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p48": {
+    "path": "/media/p48",
+    "alt": "Pre-wedding portraits among stone arches — photo 49",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p47": {
+    "path": "/media/p47",
+    "alt": "Pre-wedding portraits among stone arches — photo 48",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p51": {
+    "path": "/media/p51",
+    "alt": "Pre-wedding studio portraits — photo 52",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p52": {
+    "path": "/media/p52",
+    "alt": "Pre-wedding studio portraits — photo 53",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "p55": {
+    "path": "/media/p55",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 56",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p54": {
+    "path": "/media/p54",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 55",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p56": {
+    "path": "/media/p56",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 57",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p60": {
+    "path": "/media/p60",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 61",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p59": {
+    "path": "/media/p59",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 60",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p62": {
+    "path": "/media/p62",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 63",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2560,
+    "focus": 50
+  },
+  "p63": {
+    "path": "/media/p63",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 64",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p61": {
+    "path": "/media/p61",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 62",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p65": {
+    "path": "/media/p65",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 66",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p67": {
+    "path": "/media/p67",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 68",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p73": {
+    "path": "/media/p73",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 74",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p70": {
+    "path": "/media/p70",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 71",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p71": {
+    "path": "/media/p71",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 72",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p64": {
+    "path": "/media/p64",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 65",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p58": {
+    "path": "/media/p58",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 59",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p68": {
+    "path": "/media/p68",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 69",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p76": {
+    "path": "/media/p76",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 77",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p79": {
+    "path": "/media/p79",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 80",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p75": {
+    "path": "/media/p75",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 76",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p80": {
+    "path": "/media/p80",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 81",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p83": {
+    "path": "/media/p83",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 84",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p86": {
+    "path": "/media/p86",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 87",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p77": {
+    "path": "/media/p77",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 78",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p81": {
+    "path": "/media/p81",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 82",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p82": {
+    "path": "/media/p82",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 83",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p89": {
+    "path": "/media/p89",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 90",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p85": {
+    "path": "/media/p85",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 86",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p78": {
+    "path": "/media/p78",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 79",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p88": {
+    "path": "/media/p88",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 89",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p90": {
+    "path": "/media/p90",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 91",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p84": {
+    "path": "/media/p84",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 85",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p69": {
+    "path": "/media/p69",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 70",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p72": {
+    "path": "/media/p72",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 73",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
+  },
+  "p87": {
+    "path": "/media/p87",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 88",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2400,
+    "focus": 50
+  },
+  "p91": {
+    "path": "/media/p91",
+    "alt": "Pre-wedding portraits by the water and in the countryside — photo 92",
+    "category": "Pre-wedding",
+    "width": 1920,
+    "height": 2880,
+    "focus": 50
   }
 }

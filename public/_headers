@@ -6,3 +6,6 @@
 
 /sw.js
   Cache-Control: no-cache, must-revalidate
+
+/media/*/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl

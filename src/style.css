@@ -1042,3 +1042,14 @@ footer h2 a i {
     margin-bottom: 34px;
   }
 }
+
+.gallery-more {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 2rem 0;
+  text-align: center;
+}
+.gallery-more .pill {
+  min-height: 44px;
+}

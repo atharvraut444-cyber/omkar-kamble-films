@@ -20,6 +20,7 @@ for (const file of readdirSync("dist")) {
   routes[path] = html.replace('<div id="root">', notice + '<div id="root">');
 }
 const assets = readdirSync("dist/assets")
+  .filter((name) => !name.startsWith("hls-"))
   .filter((name) => /\.(css|js)$|[-]latin-(400|wght)-.*\.woff2$/.test(name))
   .map((name) => "/assets/" + name);
 assets.push("/media/w20-800.webp", "/icon.svg");

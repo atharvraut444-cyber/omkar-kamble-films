@@ -3,6 +3,8 @@ import { preview } from "vite";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { pages, packages, instagram, email } from "../src/content.ts";
+import photos from "../src/photos.json" with { type: "json" };
+import films from "../src/films.json" with { type: "json" };
 const server = await preview({ preview: { host: "127.0.0.1", port: 4189 } });
 const base = server.resolvedUrls.local[0].slice(0, -1);
 const browser = await chromium.launch({
@@ -85,8 +87,37 @@ try {
   await p.keyboard.press("Escape");
   await p.waitForSelector(".pswp", { state: "detached" });
   assert(await p.locator(".frame:focus").count());
+  for (const [route, category] of [
+    ["/weddings", "Wedding"],
+    ["/pre-weddings", "Pre-wedding"],
+  ]) {
+    await p.goto(base + route);
+    const total = Object.values(photos).filter(
+      (photo) => photo.category === category,
+    ).length;
+    assert.equal(await p.locator(".gallery .frame").count(), 24);
+    const more = p.getByRole("button", { name: "Show more photos" });
+    while (await more.count()) await more.click();
+    assert.equal(await p.locator(".gallery .frame").count(), total);
+    await p.locator(".gallery .frame").last().click();
+    await p.waitForFunction(() =>
+      document
+        .querySelector(".pswp__counter")
+        ?.textContent.split("/")
+        .map((s) => s.trim())
+        .every(
+          (value) =>
+            value ===
+            String(document.querySelectorAll(".gallery .frame").length),
+        ),
+    );
+    await p.keyboard.press("Escape");
+    await p.waitForSelector(".pswp", { state: "detached" });
+  }
   await p.goto(base + "/films");
-  for (const button of await p.locator(".pair button").all()) {
+  const filmButtons = await p.locator(".cinema .pair button").all();
+  assert.equal(filmButtons.length, films.length);
+  for (const button of filmButtons) {
     await button.click();
     await p.waitForFunction(
       () => document.querySelector("video")?.currentTime > 0,

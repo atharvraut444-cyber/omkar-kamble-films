@@ -1,0 +1,79 @@
+[
+  {
+    "id": "2_3",
+    "title": "Marigold & ivory",
+    "time": "01:06",
+    "video": "/media/2_3.mp4",
+    "group": "Wedding"
+  },
+  {
+    "id": "2_0",
+    "title": "A shower of petals",
+    "time": "01:31",
+    "video": "/media/2_0.mp4",
+    "group": "Wedding"
+  },
+  {
+    "id": "3_0",
+    "title": "At the water’s edge",
+    "time": "00:21",
+    "video": "/media/3_0.mp4",
+    "group": "Pre-wedding"
+  },
+  {
+    "id": "3_4",
+    "title": "Under the palms",
+    "time": "00:47",
+    "video": "/media/3_4.mp4",
+    "group": "Pre-wedding"
+  },
+  {
+    "id": "studio",
+    "title": "Behind the scenes",
+    "time": "00:25",
+    "video": "/media/studio.mp4",
+    "group": "Studio"
+  },
+  {
+    "id": "2_1",
+    "title": "Bridal preparations and ceremony",
+    "time": "01:17",
+    "video": "/media/2_1.mp4",
+    "group": "Wedding"
+  },
+  {
+    "id": "2_2",
+    "title": "A wedding in lights",
+    "time": "01:13",
+    "video": "/media/2_2.mp4",
+    "group": "Wedding"
+  },
+  {
+    "id": "2_4",
+    "title": "A ceremony in green",
+    "time": "01:08",
+    "video": "/media/2_4.mp4",
+    "group": "Wedding"
+  },
+  {
+    "id": "3_1",
+    "title": "Among the temple ruins",
+    "time": "00:20",
+    "video": "/media/3_1.mp4",
+    "group": "Pre-wedding"
+  },
+  {
+    "id": "3_2",
+    "title": "Pre-wedding feature",
+    "time": "02:32",
+    "video": "/media/3_2/index.m3u8",
+    "group": "Pre-wedding"
+  },
+  {
+    "id": "3_3",
+    "title": "Pre-wedding film",
+    "time": "00:51",
+    "video": "/media/3_3/index.m3u8",
+    "group": "Pre-wedding"
+  }
+]
