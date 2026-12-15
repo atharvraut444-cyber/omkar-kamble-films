@@ -290,31 +290,17 @@ function OneSidePackage() {
         <h3>{name}</h3>
         <p>{price}</p>
         <small>{unit}</small>
+        <div className="one-side-note">
+          For either the bride’s side or the groom’s side. Travel and extra days
+          are agreed separately.
+        </div>
+      </div>
+      <div>
         <ul>
-          {oneSide.coverage.map((item) => (
+          {oneSide.highlights.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </div>
-      <div>
-        <h4>What you receive</h4>
-        <ul>
-          {oneSide.deliverables.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h4>Payment schedule</h4>
-        <dl>
-          {oneSide.payments.map(([stage, amount]) => (
-            <div key={stage}>
-              <dt>{stage}</dt>
-              <dd>{amount}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="package-terms">{oneSide.terms}</div>
         <Link
           className="line"
           to={"/contact?collection=" + encodeURIComponent(name)}

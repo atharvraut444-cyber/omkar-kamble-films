@@ -105,13 +105,15 @@ try {
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
   assert.equal(await p.locator(".prices .card").count(), 6);
-  assert.deepEqual(await p.locator(".one-side dd").allTextContents(), [
-    "₹10,000",
-    "₹40,000",
-    "₹40,000",
-    "₹10,000",
-  ]);
-  assert.equal(await p.locator(".one-side li").count(), 11);
+  assert.equal(await p.locator(".one-side li").count(), 4);
+  assert.match(
+    await p.locator(".one-side").textContent(),
+    /200 edited photographs and a 30-page premium album/,
+  );
+  assert.doesNotMatch(
+    await p.locator(".one-side").textContent(),
+    /Payment schedule|Google Drive/,
+  );
   await p.locator(".package-jump").click();
   await p.waitForURL("**/services#packages");
   await p.waitForFunction(

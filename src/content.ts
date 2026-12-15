@@ -73,29 +73,12 @@ export const services = [
 ];
 export const oneSide = {
   summary: ["One-side Wedding Coverage", "₹1,00,000", "Two days · One side"],
-  coverage: [
-    "Coverage for either the bride’s side or the groom’s side",
-    "1 traditional photographer, 1 candid photographer, 1 traditional videographer and 1 cinematographer",
+  highlights: [
     "Haldi, Mehendi, Sangeet, wedding, Varmala and reception",
-    "Bride and groom portraits, family photographs and candid moments",
+    "4-person photography and video team",
+    "200 edited photographs and a 30-page premium album",
+    "Wedding teaser, highlight film, full-length video and 3 reels",
   ],
-  deliverables: [
-    "All usable photographs and 200 professionally edited photographs",
-    "30-page premium wedding album",
-    "1 cinematic wedding teaser (1–2 minutes)",
-    "1 cinematic highlight film (5–8 minutes)",
-    "Full-length edited wedding video",
-    "3 cinematic Instagram reels",
-    "Digital delivery via Google Drive or pen drive",
-  ],
-  payments: [
-    ["Booking advance (10%)", "₹10,000"],
-    ["10 days before the function (40%)", "₹40,000"],
-    ["Wedding day (40%)", "₹40,000"],
-    ["After completion of work (10%)", "₹10,000"],
-  ],
-  terms:
-    "Dates, coverage hours and travel arrangements are to be confirmed. Additional days and travel charges are as agreed with the studio.",
 };
 export const packages = [
   oneSide.summary,
