@@ -135,7 +135,7 @@ try {
   await p.goto(base + "/services");
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
-  assert.equal(await p.locator(".prices .card").count(), 6);
+  assert.equal(await p.locator(".prices .card").count(), 5);
   assert.equal(await p.locator(".one-side li").count(), 4);
   assert.match(
     await p.locator(".one-side").textContent(),

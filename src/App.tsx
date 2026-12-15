@@ -327,7 +327,7 @@ function Packages() {
           {i === 0 && <OneSidePackage />}
           <div className={i ? "three" : "pair"}>
             {packages
-              .slice(i ? 3 : 1, i ? undefined : 3)
+              .slice(i ? 2 : 1, i ? undefined : 2)
               .map(([name, price, unit, ...items]) => (
                 <article key={name} className="card">
                   <h3>{name}</h3>

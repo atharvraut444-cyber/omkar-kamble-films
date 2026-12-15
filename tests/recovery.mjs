@@ -68,7 +68,7 @@ try {
   failure = "hang";
   const start = Date.now();
   assert.equal(
-    (await navigate("/contact?collection=Wedding%20Collection")).headers()[
+    (await navigate("/contact?collection=Luxurious%20Wedding%20Package")).headers()[
       "x-okf-fallback"
     ],
     "saved",
@@ -77,7 +77,7 @@ try {
   await p.waitForFunction(
     () =>
       document.querySelector('[name="Package"]')?.value ===
-      "Wedding Collection",
+      "Luxurious Wedding Package",
   );
   await context.setOffline(true);
   assert.equal((await navigate("/")).headers()["x-okf-fallback"], "saved");

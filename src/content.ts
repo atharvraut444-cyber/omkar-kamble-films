@@ -33,7 +33,7 @@ export const pages = [
     "/services",
     "Services",
     "Services & Packages",
-    "Explore all 13 Omkar Films services and compare six wedding and pre-wedding packages, including prices, crew, films and photographs.",
+    "Explore all 13 Omkar Films services and compare five wedding and pre-wedding packages, including prices, crew, films and photographs.",
   ],
   [
     "/contact",
@@ -72,7 +72,7 @@ export const services = [
   ["Premium Wedding Albums", "Premium wedding albums"],
 ];
 export const oneSide = {
-  summary: ["One-side Wedding Coverage", "₹1,00,000", "Two days · One side"],
+  summary: ["One-side Wedding Coverage", "₹1,20,000", "Two days · One side"],
   highlights: [
     "Haldi, Mehendi, Sangeet, wedding, Varmala and reception",
     "4-person photography and video team",
@@ -83,27 +83,17 @@ export const oneSide = {
 export const packages = [
   oneSide.summary,
   [
-    "Wedding Collection",
+    "Luxurious Wedding Package",
     "₹1,40,000",
     "Two days",
-    "1 photographer, 1 candid photographer, 1 cinematographer, 1 assistant",
+    "1 photographer, 2 candid photographers, 2 cinematographers, 1 assistant",
     "Drone coverage",
-    "150 edited photographs",
-    "50 couple portraits",
+    "Same-day edit",
+    "Instant photos",
+    "Full function video",
     "1–2 minute teaser",
     "5-minute highlight film",
     "5 reels",
-  ],
-  [
-    "Luxury Wedding Collection",
-    "₹1,20,000",
-    "Starting price per day",
-    "1 traditional photographer, 2 candid photographers, 2 cinematographers, 1 videographer",
-    "Conditional drone coverage",
-    "Edited candid photographs",
-    "4 reels",
-    "Highlight film",
-    "Full function video",
   ],
   [
     "Pre-wedding Basic",
