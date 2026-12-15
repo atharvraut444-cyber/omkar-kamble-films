@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { packages, services, whatsapp, pages } from "../src/content.ts";
 test("catalogue", () => {
-  assert.equal(new Set(pages.map((p) => p[0])).size, 8);
+  assert.equal(new Set(pages.map((p) => p[0])).size, 7);
   assert.equal(services.flatMap((g) => g.slice(1)).length, 13);
   assert.deepEqual(
     packages.map((p) => p[1]),

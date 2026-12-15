@@ -253,9 +253,9 @@ function Work({ before = false }) {
         <Link to="/films" className="line">
           Watch films ↗
         </Link>
-        <Link className="line" to="/packages">
-          View collections ↗
-        </Link>
+        <a className="line" href="/services#packages">
+          View packages ↗
+        </a>
       </div>
     </section>
   );
@@ -277,19 +277,23 @@ function Services() {
             </p>
           </div>
         ))}
-        <Link to="/packages" className="line">
-          Compare collections ↗
-        </Link>
       </div>
     </section>
   );
 }
-function Collections() {
+function Packages() {
   return (
-    <section className="pad prices">
+    <section
+      className="pad prices"
+      id="packages"
+      tabIndex={-1}
+      aria-label="Packages"
+    >
       {["Wedding", "Pre-wedding"].map((kind, i) => (
         <div key={kind}>
-          <h2>{kind}</h2>
+          <h2>
+            {kind} <i>packages</i>
+          </h2>
           <div className={i ? "three" : "pair"}>
             {packages
               .slice(i ? 2 : 0, i ? 5 : 2)
@@ -414,8 +418,8 @@ function Contact() {
           <input name="Location" required pattern=".*\S.*" maxLength={120} />
         </label>
         <label>
-          Collection (optional)
-          <select name="Collection" defaultValue={choice}>
+          Package (optional)
+          <select name="Package" defaultValue={choice}>
             <option value="">Undecided</option>
             {packages.map(([n]) => (
               <option key={n}>{n}</option>
@@ -469,10 +473,7 @@ function Home() {
       <Intro home />
       <section className="paths dark pad">
         <Link to="/services">
-          Our services <i>↗</i>
-        </Link>
-        <Link to="/packages">
-          Collections <i>↗</i>
+          Services &amp; packages <i>↗</i>
         </Link>
       </section>
     </>
@@ -486,7 +487,10 @@ function Footer({ contact }: { contact: boolean }) {
           <p className="kicker">Have a date in mind?</p>
           <h2>
             <Link to="/contact">
-              Let’s <i>talk.</i> ↗
+              <span>
+                Let’s <i>talk.</i>
+              </span>{" "}
+              <span aria-hidden="true">↗</span>
             </Link>
           </h2>
         </>
@@ -506,7 +510,7 @@ function Footer({ contact }: { contact: boolean }) {
   );
 }
 export default function App() {
-  const { pathname, key } = useLocation();
+  const { pathname, key, hash } = useLocation();
   const index = pages.findIndex(
     ([path]) => path === (pathname.replace(/\/$/, "") || "/"),
   );
@@ -525,7 +529,11 @@ export default function App() {
       ["link[rel=canonical]", "href", location.origin + page[0]],
     ])
       document.querySelector(selector)?.setAttribute(attr, value);
-    if (!initial.current) {
+    if (page[0] === "/services" && hash === "#packages") {
+      const target = document.getElementById("packages");
+      target?.scrollIntoView();
+      target?.focus({ preventScroll: true });
+    } else if (!initial.current) {
       window.scrollTo(0, 0);
       main.current?.focus({ preventScroll: true });
     }
@@ -551,7 +559,7 @@ export default function App() {
       alive = false;
       dispose?.();
     };
-  }, [page, key, index]);
+  }, [page, key, index, hash]);
   const body = [
     <Home />,
     <Work />,
@@ -561,8 +569,10 @@ export default function App() {
       <Intro />
       <BehindScenes />
     </>,
-    <Services />,
-    <Collections />,
+    <>
+      <Services />
+      <Packages />
+    </>,
     <Contact />,
   ][index];
   return (
@@ -576,6 +586,11 @@ export default function App() {
           <div className="heading">
             <p className="kicker">{index < 0 ? "404" : "Omkar Films"}</p>
             <h1>{page[2]}</h1>
+            {page[0] === "/services" && (
+              <Link className="line package-jump" to="#packages">
+                View packages ↓
+              </Link>
+            )}
           </div>
         )}
         {body || (
@@ -584,7 +599,7 @@ export default function App() {
           </Link>
         )}
       </main>
-      <Footer contact={index === 7} />
+      <Footer contact={page[0] === "/contact"} />
     </div>
   );
 }

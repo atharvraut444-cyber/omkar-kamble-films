@@ -63,7 +63,7 @@ try {
       assert.match(await p.locator(".controls small").innerText(), /02/);
     }
   }
-  console.log("All eight routes survived simulated 522 responses");
+  console.log("All public routes survived simulated 522 responses");
   assert.equal((await navigate("/bad-link")).status(), 404);
   failure = "hang";
   const start = Date.now();
@@ -76,7 +76,7 @@ try {
   console.log("Unresponsive server fallback in", Date.now() - start, "ms");
   await p.waitForFunction(
     () =>
-      document.querySelector('[name="Collection"]')?.value ===
+      document.querySelector('[name="Package"]')?.value ===
       "Wedding Collection",
   );
   await context.setOffline(true);

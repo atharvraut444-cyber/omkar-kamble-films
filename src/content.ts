@@ -15,7 +15,7 @@ export const pages = [
     "/pre-weddings",
     "Pre-weddings",
     "Pre-Wedding Stories",
-    "See pre-wedding portraits, watch short films and compare photography and film collections.",
+    "See pre-wedding portraits, watch short films and compare photography and film packages.",
   ],
   [
     "/films",
@@ -32,14 +32,8 @@ export const pages = [
   [
     "/services",
     "Services",
-    "Our Services",
-    "Explore candid photography, drone cinematography, wedding albums and celebration coverage in Maharashtra.",
-  ],
-  [
-    "/packages",
-    "Collections",
-    "Wedding Collections",
-    "Compare two wedding and three pre-wedding collections with pricing, crew and deliverables.",
+    "Services & Packages",
+    "Explore all 13 Omkar Films services and compare five wedding and pre-wedding packages, including prices, crew, films and photographs.",
   ],
   [
     "/contact",

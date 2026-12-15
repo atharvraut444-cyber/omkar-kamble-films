@@ -100,10 +100,48 @@ try {
     () => document.querySelector("video")?.currentTime > 0,
   );
   await p.locator("dialog[open] .close").click();
+
+  await p.goto(base + "/services");
+  assert.equal(await p.locator('a[href="/packages"]').count(), 0);
+  assert.equal(await p.locator(".service").count(), 6);
+  assert.equal(await p.locator(".prices .card").count(), 5);
+  await p.locator(".package-jump").click();
+  await p.waitForURL("**/services#packages");
+  await p.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector("#packages")?.getBoundingClientRect().top,
+      ) < 80,
+  );
   await p.goto(base + "/packages");
+  await p.waitForURL("**/services#packages");
+  await p.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector("#packages")?.getBoundingClientRect().top,
+      ) < 80,
+  );
+  await p.waitForSelector("#packages");
+  assert(
+    await p
+      .locator("footer h2 a")
+      .evaluate(
+        (el) =>
+          el.textContent.includes("Let’s talk.") &&
+          el.scrollWidth <= innerWidth,
+      ),
+  );
+  for (const [i, details] of packages.entries()) {
+    const text = await p.locator(".card").nth(i).textContent();
+    for (const value of details) assert(text.includes(value), value);
+  }
+  await p.locator("summary").first().click();
+  assert(await p.locator("details p").first().isVisible());
+  await p.locator("summary").last().click();
+  assert(await p.locator("details p").last().isVisible());
   for (const [i, [name]] of packages.entries()) {
     await p.locator(".card a").nth(i).click();
-    assert.equal(await p.locator("[name=Collection]").inputValue(), name);
+    assert.equal(await p.locator("[name=Package]").inputValue(), name);
     if (i < 4) await p.goBack();
   }
   assert.equal(
@@ -134,7 +172,6 @@ try {
     "/about",
     "/services",
     "/films",
-    "/packages",
     "/pre-weddings",
   ]) {
     await desktop.locator('nav a[href="' + route + '"]').click();

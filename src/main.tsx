@@ -5,6 +5,14 @@ import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import App from "./App";
+// Preserve old bookmarks on local previews and hosts without Pages redirects.
+if (/^\/packages(?:\.html|\/)?$/.test(location.pathname)) {
+  history.replaceState(
+    history.state,
+    "",
+    "/services" + location.search + "#packages",
+  );
+}
 const root = document.getElementById("root")!;
 const app = (
   <BrowserRouter>
