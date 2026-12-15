@@ -4,6 +4,7 @@ import {
   pages,
   missing,
   packages,
+  oneSide,
   services,
   email,
   instagram,
@@ -281,6 +282,49 @@ function Services() {
     </section>
   );
 }
+function OneSidePackage() {
+  const [name, price, unit] = oneSide.summary;
+  return (
+    <article className="card one-side">
+      <div>
+        <h3>{name}</h3>
+        <p>{price}</p>
+        <small>{unit}</small>
+        <ul>
+          {oneSide.coverage.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4>What you receive</h4>
+        <ul>
+          {oneSide.deliverables.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4>Payment schedule</h4>
+        <dl>
+          {oneSide.payments.map(([stage, amount]) => (
+            <div key={stage}>
+              <dt>{stage}</dt>
+              <dd>{amount}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="package-terms">{oneSide.terms}</div>
+        <Link
+          className="line"
+          to={"/contact?collection=" + encodeURIComponent(name)}
+        >
+          Enquire about this ↗
+        </Link>
+      </div>
+    </article>
+  );
+}
 function Packages() {
   return (
     <section
@@ -294,9 +338,10 @@ function Packages() {
           <h2>
             {kind} <i>packages</i>
           </h2>
+          {i === 0 && <OneSidePackage />}
           <div className={i ? "three" : "pair"}>
             {packages
-              .slice(i ? 2 : 0, i ? 5 : 2)
+              .slice(i ? 3 : 1, i ? undefined : 3)
               .map(([name, price, unit, ...items]) => (
                 <article key={name} className="card">
                   <h3>{name}</h3>

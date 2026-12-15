@@ -6,7 +6,7 @@ test("catalogue", () => {
   assert.equal(services.flatMap((g) => g.slice(1)).length, 13);
   assert.deepEqual(
     packages.map((p) => p[1]),
-    ["₹1,40,000", "₹1,20,000", "₹24,999", "₹29,999", "₹34,999"],
+    ["₹1,00,000", "₹1,40,000", "₹1,20,000", "₹24,999", "₹29,999", "₹34,999"],
   );
 });
 test("WhatsApp preserves special characters and omits blank values", () => {

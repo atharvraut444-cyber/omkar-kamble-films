@@ -104,7 +104,14 @@ try {
   await p.goto(base + "/services");
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
-  assert.equal(await p.locator(".prices .card").count(), 5);
+  assert.equal(await p.locator(".prices .card").count(), 6);
+  assert.deepEqual(await p.locator(".one-side dd").allTextContents(), [
+    "₹10,000",
+    "₹40,000",
+    "₹40,000",
+    "₹10,000",
+  ]);
+  assert.equal(await p.locator(".one-side li").count(), 11);
   await p.locator(".package-jump").click();
   await p.waitForURL("**/services#packages");
   await p.waitForFunction(
@@ -142,7 +149,21 @@ try {
   for (const [i, [name]] of packages.entries()) {
     await p.locator(".card a").nth(i).click();
     assert.equal(await p.locator("[name=Package]").inputValue(), name);
-    if (i < 4) await p.goBack();
+    if (i === 0) {
+      assert.equal(await p.locator("[name=Event]").inputValue(), "Wedding");
+      await p.fill("[name=Name]", "Test");
+      await p.fill("[name=Location]", "Pune");
+      await p.fill("textarea", "Check availability");
+      await p.evaluate(() => (window.open = (url) => (window.draft = url)));
+      await p.locator("form button").click();
+      const draft = new URL(await p.evaluate(() => window.draft));
+      assert(
+        draft.searchParams
+          .get("text")
+          .includes("Package: One-side Wedding Coverage"),
+      );
+    }
+    if (i < packages.length - 1) await p.goBack();
   }
   assert.equal(
     await p.locator("form").evaluate((f) => f.checkValidity()),
@@ -155,7 +176,7 @@ try {
   await p.locator("form button").click();
   const link = new URL(await p.evaluate(() => window.draft));
   assert.equal(link.pathname, "/917038235967");
-  for (const t of ["A & B", "पुणे", "Are you available? +1", packages[4][0]])
+  for (const t of ["A & B", "पुणे", "Are you available? +1", packages.at(-1)[0]])
     assert(link.searchParams.get("text").includes(t));
   for (const href of ["mailto:" + email, instagram])
     assert(await p.locator('a[href="' + href + '"]').count());
