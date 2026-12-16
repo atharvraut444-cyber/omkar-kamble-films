@@ -4,6 +4,7 @@ import { FounderCredentials } from "./FounderCredentials";
 import { FounderProfile } from "./FounderProfile";
 import {
   pages,
+  navigationPages,
   missing,
   packages,
   oneSide,
@@ -52,7 +53,7 @@ function Header() {
     <header>
       <Mark />
       <nav>
-        {pages.slice(1, -1).map(([url, title]) => (
+          {navigationPages.slice(1, -1).map(([url, title]) => (
           <NavLink key={url} to={url}>
             {title}
           </NavLink>
@@ -87,7 +88,7 @@ function Header() {
         >
           ×
         </button>
-        {pages.map(([url, title], i) => (
+        {navigationPages.map(([url, title], i) => (
           <NavLink
             key={url}
             style={{ animationDelay: i * 45 + "ms" }}
@@ -523,7 +524,7 @@ function Footer({ contact }: { contact: boolean }) {
         <Social />
       </div>
       <div className="footlinks">
-        {pages.map(([path, title]) => (
+          {navigationPages.map(([path, title]) => (
           <Link key={path} to={path}>
             {title}
           </Link>

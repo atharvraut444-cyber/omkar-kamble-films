@@ -25,7 +25,7 @@ export const pages = [
   ],
   [
     "/about",
-    "About",
+    "About Us",
     "About the Studio",
     "Meet Omkar Kamble and the photographers and filmmakers behind the Pune studio established in 2019.",
   ],
@@ -41,6 +41,12 @@ export const pages = [
     "Let’s talk",
     "Tell Omkar Films about your wedding date, celebration and location to check availability on WhatsApp.",
   ],
+];
+export const navigationPages = [
+  ...pages.slice(0, 4),
+  pages[5],
+  pages[4],
+  pages[6],
 ];
 export const missing = [
   "/404",
