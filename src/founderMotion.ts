@@ -38,7 +38,7 @@ export function animateFounder(root: HTMLElement) {
       const portrait = root.querySelector(".founder-portrait-motion");
       if (portrait) {
         gsap.to(portrait, {
-          yPercent: 4,
+          yPercent: 1.5,
           ease: "none",
           scrollTrigger: {
             trigger: root,
