@@ -37,8 +37,8 @@ export const pages = [
   ],
   [
     "/contact",
-    "Enquire",
-    "Enquire",
+    "Let’s talk",
+    "Let’s talk",
     "Tell Omkar Films about your wedding date, celebration and location to check availability on WhatsApp.",
   ],
 ];

@@ -59,7 +59,7 @@ function Header() {
         ))}
       </nav>
       <Link to="/contact" className="pill magnet">
-        Enquire <span>↗</span>
+        Let’s talk <span>↗</span>
       </Link>
       <button
         className="menu"
@@ -278,7 +278,7 @@ function WeddingPackage({
           className="line"
           to={"/contact?collection=" + encodeURIComponent(name)}
         >
-          Enquire about this ↗
+          Let’s talk about this ↗
         </Link>
       </div>
     </article>
@@ -324,7 +324,7 @@ function Packages() {
                     className="line"
                     to={"/contact?collection=" + encodeURIComponent(name)}
                   >
-                    Enquire about this ↗
+                    Let’s talk about this ↗
                   </Link>
                 </article>
               ))}
