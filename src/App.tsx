@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FounderCredentials } from "./FounderCredentials";
+import { FounderProfile } from "./FounderProfile";
 import {
   pages,
   missing,
@@ -188,6 +189,14 @@ function Hero() {
   );
 }
 function Intro({ home = false }) {
+  if (!home) {
+    return (
+      <section className="founder-section" aria-label="Founder">
+        <FounderProfile />
+        <FounderCredentials />
+      </section>
+    );
+  }
   const introduction = (
     <>
       <div>
@@ -202,43 +211,13 @@ function Intro({ home = false }) {
           For us, photography and filmmaking are about more than just getting
           beautiful shots. It’s about capturing how a moment actually felt.
         </p>
-        {home ? (
-          <Link to="/about" className="line">
-            Meet the studio ↗
-          </Link>
-        ) : (
-          <>
-            <p>
-              We love the little things — the unexpected smiles, the nervous
-              excitement before a wedding, the laughter between friends, and the
-              emotions that come naturally when you’re surrounded by your
-              favourite people.
-            </p>
-            <p>
-              Our approach is simple. We want you to be yourself, enjoy your
-              day, and leave the storytelling to us.
-            </p>
-            <p>
-              Established in 2019, our Pune studio brings together candid and
-              traditional photographers and cinematic filmmakers. We cover Pune,
-              Mumbai, Satara, Kolhapur, Nashik and Konkan.
-            </p>
-            <Link className="line" to="/services">
-              Explore services ↗
-            </Link>
-          </>
-        )}
+        <Link to="/about" className="line">
+          Meet the studio ↗
+        </Link>
       </div>
     </>
   );
-  return home ? (
-    <section className="duo pad">{introduction}</section>
-  ) : (
-    <section className="founder-section" aria-label="Founder">
-      <div className="duo pad">{introduction}</div>
-      <FounderCredentials />
-    </section>
-  );
+  return <section className="duo pad">{introduction}</section>;
 }
 function Feature({ before = false }) {
   return (
@@ -640,7 +619,7 @@ export default function App() {
       </a>
       <Header />
       <main ref={main} tabIndex={-1} id="main" data-path={page[0]}>
-        {index !== 0 && (
+        {index !== 0 && page[0] !== "/about" && (
           <div className="heading">
             <p className="kicker">{index < 0 ? "404" : "Omkar Films"}</p>
             <h1>{page[2]}</h1>

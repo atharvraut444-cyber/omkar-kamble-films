@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import "./founder.css";
 
-const statistics = [
+export const statistics = [
   { value: 500, suffix: "+", label: "Weddings Captured" },
   { value: 7, suffix: "+", label: "Years of Artistry" },
   { value: 30, suffix: "+", label: "Cities Covered" },
   { value: 100, suffix: "%", label: "Heartfelt Stories" },
 ];
 
-function Stat({ value, suffix, label }: (typeof statistics)[number]) {
+export function Stat({ value, suffix, label }: (typeof statistics)[number]) {
   const [count, setCount] = useState(value);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -100,14 +100,6 @@ export function FounderCredentials() {
   }, []);
   return (
     <div ref={ref} className="founder-credentials pad">
-      <div className="founder-reveal">
-        <p className="kicker">The experience</p>
-        <dl className="founder-stats">
-          {statistics.map((stat) => (
-            <Stat key={stat.label} {...stat} />
-          ))}
-        </dl>
-      </div>
       <div className="founder-certification founder-reveal">
         <figure>
           <img

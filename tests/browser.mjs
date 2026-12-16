@@ -126,6 +126,18 @@ try {
     await p.waitForSelector("video", { state: "detached" });
   }
   await p.goto(base + "/about");
+  assert.match(
+    await p.locator(".founder-profile h1").innerText(),
+    /Hello,\s*I’m Omkar Kamble\./,
+  );
+  assert.equal(await p.locator(".founder-profile .founder-stat").count(), 4);
+  assert.equal(
+    await p.locator(".founder-credentials .founder-stat").count(),
+    0,
+  );
+  await p
+    .locator(".founder-profile-portrait img")
+    .evaluate((img) => img.decode());
   await p.locator(".backstage .poster").click();
   await p.waitForFunction(
     () => document.querySelector("video")?.currentTime > 0,
