@@ -689,13 +689,11 @@ main > .line {
   .slide {
     animation: unveil 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  @media (pointer: fine) {
-    .debut {
-      animation: rise 0.85s both;
-    }
-    .slide img {
-      animation: zoom 7s ease-out both;
-    }
+  .debut {
+    animation: rise 0.85s both;
+  }
+  .slide img {
+    animation: zoom 7s ease-out both;
   }
 }
 @media (max-width: 1120px) {

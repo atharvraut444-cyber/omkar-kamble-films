@@ -10,9 +10,7 @@ export function FounderProfile() {
     if (!root) return;
     let active = true;
     let cleanup: (() => void) | undefined;
-    const preference = matchMedia(
-      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
+    const preference = matchMedia("(prefers-reduced-motion: no-preference)");
     const sync = () => {
       cleanup?.();
       cleanup = undefined;

@@ -36,6 +36,51 @@ try {
       ]) {
         await page.goto(base + route);
         await page.waitForSelector("main[data-mobile-motion=active]");
+        if (route === "/") {
+          assert.equal(
+            await page
+              .locator(".slide img")
+              .evaluate((el) => getComputedStyle(el).animationName),
+            "zoom",
+          );
+          await page.getByRole("button", { name: "Next photograph" }).tap();
+          assert.equal(
+            await page
+              .locator(".slide")
+              .last()
+              .evaluate((el) => getComputedStyle(el).animationName),
+            "unveil",
+          );
+          await page.evaluate(() => scrollTo(0, 200));
+          await page.waitForFunction(
+            () =>
+              parseFloat(
+                document
+                  .querySelector(".slides")
+                  .style.getPropertyValue("--mobile-drift"),
+              ) > 25,
+          );
+          const heading = page.locator(".statement h2");
+          await heading.evaluate((el) =>
+            el.scrollIntoView({ block: "center" }),
+          );
+          await page.waitForFunction(
+            () => {
+              const opacity = Number(
+                getComputedStyle(document.querySelector(".statement h2"))
+                  .opacity,
+              );
+              return opacity > 0 && opacity < 1;
+            },
+            null,
+            { timeout: 3000 },
+          );
+          await page.waitForFunction(
+            () =>
+              getComputedStyle(document.querySelector(".statement h2"))
+                .opacity === "1",
+          );
+        }
         assert.equal(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,

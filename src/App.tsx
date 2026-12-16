@@ -554,7 +554,7 @@ export default function App() {
     const root = main.current;
     if (!root) return;
     const preference = matchMedia(
-      "(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)",
+      "(pointer: coarse) and (prefers-reduced-motion: no-preference)",
     );
     let dispose: (() => void) | undefined;
     let generation = 0;

@@ -1,61 +1,38 @@
-@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  main[data-mobile-motion="active"] .heroText .kicker {
-    animation: mobile-type-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  /* Match the desktop line mask, 105% travel and 100ms stagger from first paint. */
+  .hero h1 span {
+    animation: mobile-headline 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  main[data-mobile-motion="active"] .hero h1 span {
-    animation: mobile-type-in 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .hero strong:nth-child(2) span {
+    animation-delay: 100ms;
   }
-  main[data-mobile-motion="active"] .hero strong:nth-child(2) span {
-    animation-delay: 85ms;
+  .heading h1 {
+    animation: rise 550ms ease-out both;
   }
-  main[data-mobile-motion="active"] .slide {
-    animation: mobile-slide-in 650ms ease-out both;
+  @keyframes mobile-headline {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
   }
-  main[data-mobile-motion="active"] .slide:first-child {
-    animation: none;
+  [data-mobile-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
   }
-  [data-mobile-reveal] {
+  [data-mobile-reveal="shown"] {
     transition:
-      opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--mobile-delay, 0ms);
   }
-  [data-mobile-reveal="pending"] {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  [data-mobile-reveal="shown"],
-  [data-mobile-reveal]:focus-within {
-    opacity: 1;
-    transform: none;
-  }
-  [data-mobile-reveal]:focus-within {
-    transition-delay: 0ms;
-  }
   [data-mobile-parallax].slides {
-    transform: translate3d(0, var(--mobile-drift, 0px), 0) scale(1.06);
+    transform: translate3d(0, var(--mobile-drift, 0px), 0);
   }
   [data-mobile-parallax].frame img {
     transform: translate3d(0, var(--mobile-drift, 0px), 0) scale(1.035);
     transition: none;
-  }
-  @keyframes mobile-type-in {
-    from {
-      opacity: 0.65;
-      transform: translate3d(0, 12px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes mobile-slide-in {
-    from {
-      opacity: 0.55;
-    }
-    to {
-      opacity: 1;
-    }
   }
 }
 

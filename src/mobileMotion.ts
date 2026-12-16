@@ -1,17 +1,13 @@
 const revealSelector = [
-  ".heading h1",
-  ".feature .row h2",
-  ".gallery .frame",
-  ".triptych .frame",
-  ".cinema .pair button",
-  ".founder-profile-intro",
-  ".founder-profile-portrait",
-  ".founder-profile-stats",
-  ".founder-profile-quote",
+  "section h2:not(.service h2, .card h2)",
+  ".statement > p:not(.kicker)",
+  ".frame",
+  ".poster",
   ".services > img",
   ".service",
-  ".prices h2",
-  ".prices .card",
+  ".card",
+  ".paths a",
+  "footer h2",
 ].join(",");
 const driftSelector = ".hero .slides, .gallery .frame, .triptych .frame";
 
@@ -35,7 +31,7 @@ export function animateMobile(root: HTMLElement) {
         if (entry.isIntersecting) reveal(entry.target as HTMLElement);
       }
     },
-    { rootMargin: "0px 0px 140px 0px", threshold: 0.06 },
+    { rootMargin: "0px 0px -16px 0px", threshold: 0 },
   );
 
   const paint = () => {
@@ -48,7 +44,10 @@ export function animateMobile(root: HTMLElement) {
       if (rect.bottom < 0 || rect.top > viewport) continue;
       let offset: number;
       if (el.classList.contains("slides")) {
-        offset = Math.min(18, Math.max(0, -rect.top * 0.035));
+        offset = Math.max(
+          0,
+          -el.parentElement!.getBoundingClientRect().top * 0.14,
+        );
       } else {
         const center = rect.top + rect.height / 2;
         const distance = Math.max(
@@ -86,7 +85,7 @@ export function animateMobile(root: HTMLElement) {
       (el) =>
         !reveals.has(el) &&
         !el.contains(document.activeElement) &&
-        el.getBoundingClientRect().top >= window.innerHeight + 160,
+        el.getBoundingClientRect().top >= window.innerHeight,
     );
     for (const el of candidates) {
       const siblings = el.parentElement
@@ -109,6 +108,8 @@ export function animateMobile(root: HTMLElement) {
     }
   };
   register(root);
+  const footer = document.querySelector("footer");
+  if (footer) register(footer);
   // Gallery pagination adds images after the initial render.
   const mutations = new MutationObserver((entries) => {
     for (const entry of entries)
