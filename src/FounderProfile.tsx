@@ -39,11 +39,11 @@ export function FounderProfile() {
         <figure className="founder-profile-portrait">
           <div className="founder-portrait-motion">
             <img
-              src="/media/founder-neutral-560.webp"
-              srcSet="/media/founder-neutral-360.webp 360w, /media/founder-neutral-560.webp 560w, /media/founder-neutral-690.webp 690w"
+              src="/media/founder-beige-560.webp"
+              srcSet="/media/founder-beige-360.webp 360w, /media/founder-beige-560.webp 560w, /media/founder-beige-970.webp 970w"
               sizes="(max-width: 700px) 75vw, 32vw"
-              width="690"
-              height="991"
+              width="970"
+              height="1388"
               alt="Omkar Kamble in a grey suit"
               loading="eager"
               fetchPriority="high"
