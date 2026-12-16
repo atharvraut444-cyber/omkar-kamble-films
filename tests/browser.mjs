@@ -241,13 +241,20 @@ try {
     await p.locator(".card a").nth(i).click();
     assert.equal(await p.locator("[name=Package]").inputValue(), name);
     if (i === 0) {
-      assert.equal(await p.locator("[name=Event]").inputValue(), "Wedding");
+      assert.equal(
+        await p.locator('[name=Event][value="Wedding"]').isChecked(),
+        true,
+      );
+      await p.locator('[name=Event][value="Engagement"]').check();
       await p.fill("[name=Name]", "Test");
       await p.fill("[name=Location]", "Pune");
       await p.fill("textarea", "Check availability");
       await p.evaluate(() => (window.open = (url) => (window.draft = url)));
       await p.locator("form button").click();
       const draft = new URL(await p.evaluate(() => window.draft));
+      assert(
+        draft.searchParams.get("text").includes("Event: Wedding, Engagement"),
+      );
       assert(
         draft.searchParams
           .get("text")
@@ -264,9 +271,21 @@ try {
   await p.fill("[name=Location]", "पुणे");
   await p.fill("textarea", "Are you available? +1");
   await p.evaluate(() => (window.open = (url) => (window.draft = url)));
+  for (const input of await p.locator("[name=Event]").all())
+    await input.uncheck();
+  await p.locator("form button").click();
+  assert.equal(
+    await p.locator("form").evaluate((f) => f.checkValidity()),
+    false,
+  );
+  await p.locator('[name=Event][value="Wedding"]').check();
+  await p.locator('[name=Event][value="Haldi or Mehendi"]').check();
   await p.locator("form button").click();
   const link = new URL(await p.evaluate(() => window.draft));
   assert.equal(link.pathname, "/917038235967");
+  assert(
+    link.searchParams.get("text").includes("Event: Wedding, Haldi or Mehendi"),
+  );
   for (const t of ["A & B", "पुणे", "Are you available? +1", packages.at(-1)[0]])
     assert(link.searchParams.get("text").includes(t));
   for (const href of ["mailto:" + email, instagram])

@@ -53,7 +53,7 @@ function Header() {
     <header>
       <Mark />
       <nav>
-          {navigationPages.slice(1, -1).map(([url, title]) => (
+        {navigationPages.slice(1, -1).map(([url, title]) => (
           <NavLink key={url} to={url}>
             {title}
           </NavLink>
@@ -379,12 +379,18 @@ function Social() {
 function Contact() {
   const query = new URLSearchParams(useLocation().search).get("collection");
   const choice = packages.find(([name]) => name === query)?.[0] || "";
+  const firstEvent = useRef<HTMLInputElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<
-      string,
-      string
-    >;
+    const form = new FormData(e.currentTarget);
+    const events = form.getAll("Event").map(String);
+    if (!events.length && firstEvent.current) {
+      firstEvent.current.setCustomValidity("Select at least one event.");
+      firstEvent.current.reportValidity();
+      return;
+    }
+    const data = Object.fromEntries(form) as Record<string, string>;
+    data.Event = events.join(", ");
     window.open(whatsapp(data), "_blank", "noopener,noreferrer");
   }
   return (
@@ -408,20 +414,10 @@ function Contact() {
             maxLength={90}
           />
         </label>
-        <label>
-          Event type
-          <select
-            name="Event"
-            defaultValue={
-              choice
-                ? choice.startsWith("Pre")
-                  ? "Pre-wedding"
-                  : "Wedding"
-                : ""
-            }
-            required
-          >
-            <option value="">Select your event</option>
+        <fieldset className="event-options">
+          <legend>Event type</legend>
+          <p>Select all that apply.</p>
+          <div>
             {[
               "Wedding",
               "Pre-wedding",
@@ -429,11 +425,24 @@ function Contact() {
               "Haldi or Mehendi",
               "Sangeet or reception",
               "Other",
-            ].map((x) => (
-              <option key={x}>{x}</option>
+            ].map((x, i) => (
+              <label key={x}>
+                <input
+                  ref={i === 0 ? firstEvent : undefined}
+                  type="checkbox"
+                  name="Event"
+                  value={x}
+                  defaultChecked={
+                    !!choice &&
+                    x === (choice.startsWith("Pre") ? "Pre-wedding" : "Wedding")
+                  }
+                  onChange={() => firstEvent.current?.setCustomValidity("")}
+                />
+                {x}
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
         <label>
           Event date (optional)
           <input type="date" name="Date" />
@@ -524,7 +533,7 @@ function Footer({ contact }: { contact: boolean }) {
         <Social />
       </div>
       <div className="footlinks">
-          {navigationPages.map(([path, title]) => (
+        {navigationPages.map(([path, title]) => (
           <Link key={path} to={path}>
             {title}
           </Link>
