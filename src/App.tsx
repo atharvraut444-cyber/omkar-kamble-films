@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { FounderCredentials } from "./FounderCredentials";
 import {
   pages,
   missing,
@@ -187,8 +188,8 @@ function Hero() {
   );
 }
 function Intro({ home = false }) {
-  return (
-    <section className="duo pad">
+  const introduction = (
+    <>
       <div>
         <Picture id="founder" />
       </div>
@@ -228,6 +229,14 @@ function Intro({ home = false }) {
           </>
         )}
       </div>
+    </>
+  );
+  return home ? (
+    <section className="duo pad">{introduction}</section>
+  ) : (
+    <section className="founder-section" aria-label="Founder">
+      <div className="duo pad">{introduction}</div>
+      <FounderCredentials />
     </section>
   );
 }

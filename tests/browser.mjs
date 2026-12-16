@@ -132,6 +132,27 @@ try {
   );
   await p.locator("dialog[open] .close").click();
 
+  await p.goto(base + "/about");
+  assert.equal(await p.locator(".founder-stat").count(), 4);
+  for (const [label, value] of [
+    ["Weddings Captured", "500+"],
+    ["Years of Artistry", "7+"],
+    ["Cities Covered", "30+"],
+    ["Heartfelt Stories", "100%"],
+  ]) {
+    const stat = p.locator(".founder-stat").filter({ hasText: label });
+    assert.equal(
+      await stat.locator("dd span[aria-hidden]").textContent(),
+      value,
+    );
+  }
+  const certificate = p.locator(".founder-certification img");
+  await certificate.scrollIntoViewIfNeeded();
+  await certificate.evaluate((img) => img.decode());
+  assert.match(
+    await p.locator(".founder-certification").innerText(),
+    /Basic to Advanced Cinematography, Video Editing & Colour Grading Master Course at AMF \(Amol Markad Films\)/,
+  );
   await p.goto(base + "/services");
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
@@ -259,6 +280,22 @@ try {
     await desktop.waitForTimeout(150);
     await desktop.evaluate(() => window.scrollTo(0, 0));
   }
+  await desktop.goto(base + "/about");
+  await desktop.locator(".founder-stats").scrollIntoViewIfNeeded();
+  await desktop.waitForFunction(
+    () =>
+      document.querySelector(".founder-stat dd span[aria-hidden]")
+        ?.textContent === "500+",
+  );
+  await desktop.locator(".founder-certification").scrollIntoViewIfNeeded();
+  await desktop.waitForFunction(() => {
+    const el = document.querySelector(".founder-certification");
+    return (
+      el &&
+      (!el.classList.contains("will-reveal") ||
+        el.classList.contains("is-visible"))
+    );
+  });
   console.log("Interactions finished");
   assert.deepEqual(errors, []);
 } finally {
