@@ -188,36 +188,13 @@ function Hero() {
     </section>
   );
 }
-function Intro({ home = false }) {
-  if (!home) {
-    return (
-      <section className="founder-section" aria-label="Founder">
-        <FounderProfile />
-        <FounderCredentials />
-      </section>
-    );
-  }
-  const introduction = (
-    <>
-      <div>
-        <Picture id="founder" />
-      </div>
-      <div>
-        <p className="kicker">Omkar Kamble · Founder</p>
-        <h2>
-          Hey, we’re <i>Omkar Films!</i>
-        </h2>
-        <p>
-          For us, photography and filmmaking are about more than just getting
-          beautiful shots. It’s about capturing how a moment actually felt.
-        </p>
-        <Link to="/about" className="line">
-          Meet the studio ↗
-        </Link>
-      </div>
-    </>
+function Intro() {
+  return (
+    <section className="founder-section" aria-label="Founder">
+      <FounderProfile />
+      <FounderCredentials />
+    </section>
   );
-  return <section className="duo pad">{introduction}</section>;
 }
 function Feature({ before = false }) {
   return (
@@ -507,7 +484,6 @@ function Home() {
       <Feature />
       <Cinema short />
       <Feature before />
-      <Intro home />
       <section className="paths dark pad">
         <Link to="/services">
           Services &amp; packages <i>↗</i>
