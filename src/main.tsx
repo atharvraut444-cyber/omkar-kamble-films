@@ -4,6 +4,7 @@ import "@fontsource/cormorant-garamond/latin-400.css";
 import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "@fontsource-variable/manrope";
 import "./style.css";
+import "./mobile-motion.css";
 import App from "./App";
 // Preserve old bookmarks on local previews and hosts without Pages redirects.
 if (/^\/packages(?:\.html|\/)?$/.test(location.pathname)) {

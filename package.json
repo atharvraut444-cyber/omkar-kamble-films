@@ -33,6 +33,7 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/render.tsx --outDir .ssr && node .ssr/render.js && node scripts/generate-worker.mjs",
     "preview": "vite preview",
     "smoke": "node tests/browser.mjs",
+    "test:mobile": "node tests/mobile.mjs",
     "test:recovery": "node tests/recovery.mjs"
   },
   "overrides": {

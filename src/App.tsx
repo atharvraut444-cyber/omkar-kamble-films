@@ -105,7 +105,7 @@ const slides: Photo[] = ["w20", "p0", "w1", "p74"];
 function Hero() {
   const [slide, set] = useState(0),
     [playing, play] = useState(false);
-  const start = useRef(0),
+  const start = useRef<{ x: number; y: number } | null>(null),
     prev = useRef(-1);
   function change(dir: number) {
     prev.current = slide;
@@ -115,10 +115,20 @@ function Hero() {
     <section
       className="hero"
       aria-label="Featured photographs"
-      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+      onTouchStart={(e) => {
+        if ((e.target as Element).closest("button,a")) return;
+        const touch = e.touches[0];
+        start.current = { x: touch.clientX, y: touch.clientY };
+      }}
+      onTouchCancel={() => (start.current = null)}
       onTouchEnd={(e) => {
-        const d = start.current - e.changedTouches[0].clientX;
-        if (Math.abs(d) > 70) change(Math.sign(d));
+        if (!start.current) return;
+        const touch = e.changedTouches[0];
+        const dx = start.current.x - touch.clientX;
+        const dy = start.current.y - touch.clientY;
+        start.current = null;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5)
+          change(Math.sign(dx));
       }}
     >
       <div className="slides">
@@ -530,6 +540,37 @@ export default function App() {
   const page = pages[index] || missing;
   const main = useRef<HTMLElement>(null);
   const initial = useRef(true);
+  useEffect(() => {
+    const root = main.current;
+    if (!root) return;
+    const preference = matchMedia(
+      "(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)",
+    );
+    let dispose: (() => void) | undefined;
+    let generation = 0;
+    const sync = () => {
+      const current = ++generation;
+      dispose?.();
+      dispose = undefined;
+      if (preference.matches) {
+        import("./mobileMotion")
+          .then(({ animateMobile }) => {
+            if (current === generation && preference.matches)
+              dispose = animateMobile(root);
+          })
+          .catch(() => {
+            /* Content remains visible if motion cannot load. */
+          });
+      }
+    };
+    sync();
+    preference.addEventListener("change", sync);
+    return () => {
+      generation++;
+      preference.removeEventListener("change", sync);
+      dispose?.();
+    };
+  }, [key, hash]);
   useEffect(() => {
     document.title = page[2] + " | Omkar Films";
     document
