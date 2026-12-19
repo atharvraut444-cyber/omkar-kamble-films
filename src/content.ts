@@ -33,7 +33,7 @@ export const pages = [
     "/services",
     "Services",
     "Services & Packages",
-    "Explore all 13 Omkar Films services and compare five wedding and pre-wedding packages, including prices, crew, films and photographs.",
+    "Explore all 13 Omkar Films services and compare pre-wedding, engagement and wedding packages, including prices, crew, films and photographs.",
   ],
   [
     "/contact",
@@ -85,6 +85,22 @@ export const oneSide = {
     "200 edited photographs and a 30-page premium album",
     "Wedding teaser, highlight film, full-length video and 3 reels",
   ],
+};
+export const engagement = {
+  name: "Engagement Collection",
+  price: "₹35,000",
+  team: [
+    "1 Candid Photographer",
+    "1 Cinematographer",
+    "1 Traditional Photographer",
+  ],
+  deliverables: [
+    "100 selected candid photographs",
+    "All raw traditional photographs",
+    "2–3 minute cinematic engagement film",
+    "2 cinematic reels",
+  ],
+  gift: "13-page premium engagement album",
 };
 export const packages = [
   oneSide.summary,

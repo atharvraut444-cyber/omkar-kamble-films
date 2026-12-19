@@ -8,6 +8,7 @@ import {
   missing,
   packages,
   oneSide,
+  engagement,
   services,
   email,
   instagram,
@@ -295,6 +296,53 @@ function WeddingPackage({
     </article>
   );
 }
+function EngagementPackage() {
+  const { name, price, team, deliverables, gift } = engagement;
+  return (
+    <div className="engagement-packages">
+      <h2>
+        Engagement <i>package</i>
+      </h2>
+      <article
+        className="card engagement-package"
+        aria-labelledby="engagement-name"
+      >
+        <div>
+          <h3 id="engagement-name">{name}</h3>
+          <p>{price}</p>
+          <Link
+            className="line"
+            to={"/contact?collection=" + encodeURIComponent(name)}
+          >
+            Customise Your Package <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <div className="engagement-details">
+          <div>
+            <h4>Professional Team</h4>
+            <ul>
+              {team.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Deliverables</h4>
+            <ul>
+              {deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="engagement-gift">
+            <h4>Complimentary Gift</h4>
+            <span>{gift}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
 function Packages() {
   return (
     <section
@@ -303,46 +351,54 @@ function Packages() {
       tabIndex={-1}
       aria-label="Packages"
     >
-      {["Wedding", "Pre-wedding"].map((kind, i) => (
-        <div key={kind}>
-          <h2>
-            {kind} <i>packages</i>
-          </h2>
-          {i === 0 && (
-            <div className="wedding-packages">
-              {packages.slice(0, 2).map((details, index) => (
-                <WeddingPackage
-                  key={details[0]}
-                  details={details}
-                  isOneSide={index === 0}
-                />
-              ))}
-            </div>
-          )}
-          {i === 1 && (
-            <div className="three">
-              {packages.slice(2).map(([name, price, unit, ...items]) => (
-                <article key={name} className="card">
-                  <h3>{name}</h3>
-                  <p>{price}</p>
-                  <small>{unit}</small>
-                  <ul>
-                    {items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <Link
-                    className="line"
-                    to={"/contact?collection=" + encodeURIComponent(name)}
-                  >
-                    Let’s talk about this ↗
-                  </Link>
-                </article>
-              ))}
-            </div>
-          )}
+      <div>
+        <h2>
+          Pre-wedding <i>packages</i>
+        </h2>
+        <div className="three">
+          {packages.slice(2).map(([name, price, unit, ...items]) => (
+            <article key={name} className="card">
+              <h3>{name}</h3>
+              <p>{price}</p>
+              <small>{unit}</small>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <Link
+                className="line"
+                to={"/contact?collection=" + encodeURIComponent(name)}
+              >
+                Let’s talk about this ↗
+              </Link>
+            </article>
+          ))}
         </div>
-      ))}
+      </div>
+      <EngagementPackage />
+      <div>
+        <h2>
+          Wedding <i>packages</i>
+        </h2>
+        <div className="wedding-packages">
+          {packages.slice(0, 2).map((details, index) => (
+            <WeddingPackage
+              key={details[0]}
+              details={details}
+              isOneSide={index === 0}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="customised-packages">
+        <h2>
+          Customised <i>packages</i>
+        </h2>
+        <Link className="line" to="/contact">
+          Customise Your Package <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
       <p>
         For travel, accommodation, locations, outfits, shoot duration, makeup,
         drone conditions, taxes, albums and cancellation terms, please confirm
@@ -378,7 +434,18 @@ function Social() {
 }
 function Contact() {
   const query = new URLSearchParams(useLocation().search).get("collection");
-  const choice = packages.find(([name]) => name === query)?.[0] || "";
+  const choice =
+    query === engagement.name
+      ? engagement.name
+      : packages.find(([name]) => name === query)?.[0] || "";
+  const event =
+    choice === engagement.name
+      ? "Engagement"
+      : choice.startsWith("Pre")
+        ? "Pre-wedding"
+        : choice
+          ? "Wedding"
+          : "";
   const firstEvent = useRef<HTMLInputElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -432,10 +499,7 @@ function Contact() {
                   type="checkbox"
                   name="Event"
                   value={x}
-                  defaultChecked={
-                    !!choice &&
-                    x === (choice.startsWith("Pre") ? "Pre-wedding" : "Wedding")
-                  }
+                  defaultChecked={x === event}
                   onChange={() => firstEvent.current?.setCustomValidity("")}
                 />
                 {x}
@@ -458,6 +522,7 @@ function Contact() {
             {packages.map(([n]) => (
               <option key={n}>{n}</option>
             ))}
+            <option>{engagement.name}</option>
           </select>
         </label>
         <label>

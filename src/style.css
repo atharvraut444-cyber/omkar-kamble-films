@@ -1032,6 +1032,49 @@ footer h2 a i {
 .wedding-package ul {
   margin: 0 0 18px;
 }
+.engagement-packages,
+.customised-packages {
+  margin-block: clamp(30px, 4vw, 72px);
+}
+.engagement-package,
+.engagement-details {
+  display: grid;
+  gap: clamp(20px, 2.5vw, 40px);
+}
+.engagement-package h3 {
+  font-size: clamp(34px, 4vw, 64px);
+}
+.engagement-package .line {
+  margin-top: 16px;
+}
+.engagement-details h4 {
+  font-weight: 600;
+  font-size: 14px;
+}
+.engagement-details ul {
+  margin: 8px 0 0;
+}
+.engagement-details li {
+  padding-block: 5px;
+}
+.engagement-gift {
+  grid-column: 1 / -1;
+  border-inline-start: 2px solid var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+  padding: 12px 16px;
+}
+.engagement-gift h4 {
+  color: #795e36;
+  margin-bottom: 4px;
+}
+@media (min-width: 701px) {
+  .engagement-package {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  }
+  .engagement-details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}
 .one-side-note {
   margin-top: 16px;
   font-size: clamp(14px, 1vw, 18px);

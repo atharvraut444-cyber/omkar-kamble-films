@@ -2,7 +2,13 @@ import { chromium } from "playwright";
 import { preview } from "vite";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
-import { pages, packages, instagram, email } from "../src/content.ts";
+import {
+  pages,
+  packages,
+  engagement,
+  instagram,
+  email,
+} from "../src/content.ts";
 import photos from "../src/photos.json" with { type: "json" };
 import films from "../src/films.json" with { type: "json" };
 const server = await preview({ preview: { host: "127.0.0.1", port: 4189 } });
@@ -168,7 +174,7 @@ try {
   await p.goto(base + "/services");
   assert.equal(await p.locator('a[href="/packages"]').count(), 0);
   assert.equal(await p.locator(".service").count(), 6);
-  assert.equal(await p.locator(".prices .card").count(), 5);
+  assert.equal(await p.locator(".prices .card").count(), packages.length + 1);
   assert.equal(await p.locator(".wedding-package").count(), 2);
   assert.equal(
     await p.locator(".wedding-package").first().locator("li").count(),
@@ -229,8 +235,12 @@ try {
           el.scrollWidth <= innerWidth,
       ),
   );
-  for (const [i, details] of packages.entries()) {
-    const text = await p.locator(".card").nth(i).textContent();
+  const packageCard = (name) =>
+    p
+      .locator(".card")
+      .filter({ has: p.getByRole("heading", { name, exact: true }) });
+  for (const details of packages) {
+    const text = await packageCard(details[0]).textContent();
     for (const value of details) assert(text.includes(value), value);
   }
   await p.locator("summary").first().click();
@@ -238,7 +248,7 @@ try {
   await p.locator("summary").last().click();
   assert(await p.locator("details p").last().isVisible());
   for (const [i, [name]] of packages.entries()) {
-    await p.locator(".card a").nth(i).click();
+    await packageCard(name).getByRole("link").click();
     assert.equal(await p.locator("[name=Package]").inputValue(), name);
     if (i === 0) {
       assert.equal(
@@ -290,6 +300,51 @@ try {
     assert(link.searchParams.get("text").includes(t));
   for (const href of ["mailto:" + email, instagram])
     assert(await p.locator('a[href="' + href + '"]').count());
+  await p.goto(base + "/services#packages");
+  assert.deepEqual(await p.locator("#packages h2").allTextContents(), [
+    "Pre-wedding packages",
+    "Engagement package",
+    "Wedding packages",
+    "Customised packages",
+  ]);
+  const card = packageCard(engagement.name);
+  const text = await card.textContent();
+  for (const value of [
+    engagement.price,
+    ...engagement.team,
+    ...engagement.deliverables,
+    engagement.gift,
+  ])
+    assert(text.includes(value), value);
+  for (const width of [320, 390, 768, 1440]) {
+    await p.setViewportSize({ width, height: 900 });
+    const title = await card.locator(":scope > div").first().boundingBox();
+    const details = await card.locator(".engagement-details").boundingBox();
+    assert(
+      width > 700
+        ? details.x >= title.x + title.width
+        : details.y >= title.y + title.height,
+      "Engagement layout at " + width,
+    );
+    assert(
+      await card.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      "Engagement overflow at " + width,
+    );
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
+  await card.getByRole("link", { name: "Customise Your Package" }).tap();
+  assert.equal(await p.locator("[name=Package]").inputValue(), engagement.name);
+  assert(await p.locator('[name=Event][value="Engagement"]').isChecked());
+  await p.fill("[name=Name]", "Test");
+  await p.fill("[name=Location]", "Pune");
+  await p.fill("textarea", "Engagement coverage");
+  await p.evaluate(() => (window.open = (url) => (window.draft = url)));
+  await p.locator("form button").tap();
+  const engagementDraft = new URL(
+    await p.evaluate(() => window.draft),
+  ).searchParams.get("text");
+  assert(engagementDraft.includes("Event: Engagement"));
+  assert(engagementDraft.includes("Package: " + engagement.name));
   await p.goto(base + "/missing-route");
   await p.getByText("Page not found").waitFor();
   const desktop = await browser.newPage({
